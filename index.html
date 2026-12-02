@@ -1055,6 +1055,37 @@ span.prev{background:none;cursor:default}
 .fi-row .select{min-height:34px}
 .row-nw.wrap{flex-wrap:wrap;gap:8px}
 @media (max-width:640px){.fi-row{grid-template-columns:22px minmax(0,1fr) auto;row-gap:6px}.fi-row .fi-cat{grid-column:2/4}.fi-amt{grid-column:3;grid-row:1}}
+/* editable transactions */
+.tx-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.tx-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(160px,220px) 130px 72px;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}
+.tx-row:last-child{border-bottom:0}
+.tx-h{padding:8px 10px;background:var(--surface-2)}
+.tx-h .r{text-align:right}
+.tx-row .input,.tx-row .select{border-color:transparent;background:transparent;min-height:34px}
+.tx-row .input:hover,.tx-row .select:hover{background:var(--surface-2)}
+.tx-row .input:focus,.tx-row .select:focus{background:var(--surface);border-color:var(--accent)}
+.tx-desc{display:flex;align-items:center;gap:6px;min-width:0}
+.tx-desc .input{flex:1;min-width:0;font-weight:500}
+.tx-amt{display:flex;align-items:center;justify-content:flex-end;gap:2px;font-weight:600}
+.tx-amt .input{text-align:right;width:100%;font-weight:600}
+.tx-row.inc .tx-amt{color:var(--ok)}
+.tx-row.inc .tx-amt .input{color:var(--ok)}
+.tx-row.tfr .tx-amt,.tx-row.tfr .tx-amt .input{color:var(--muted)}
+.tx-acts{display:flex;justify-content:flex-end}
+.fi-dtext{width:100%;border-color:transparent;background:transparent;font-weight:500;padding-left:4px;min-height:30px}
+.fi-dtext:hover{background:var(--surface-2)}.fi-dtext:focus{background:var(--surface);border-color:var(--accent)}
+.fi-desc{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.fi-atext{width:92px;text-align:right;font-weight:600;border-color:transparent;background:transparent;color:inherit}
+.fi-atext:hover{background:var(--surface-2)}.fi-atext:focus{background:var(--surface);border-color:var(--accent)}
+.fi-row{grid-template-columns:22px minmax(0,1fr) minmax(150px,210px) 116px}
+.fi-amt{display:flex;align-items:center;justify-content:flex-end}
+@media (max-width:640px){
+  .tx-h{display:none}
+  .tx-row{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"desc amt" "cat cat" "date acts";padding:8px 10px}
+  .tx-row>.input[type=date]{grid-area:date}.tx-desc{grid-area:desc}.tx-row>.select{grid-area:cat}.tx-amt{grid-area:amt}.tx-acts{grid-area:acts}
+  .fi-row{grid-template-columns:22px minmax(0,1fr) auto}
+}
+.tx-amt .input{width:96px;flex:0 0 auto}
 </style>
 <script>
 (function(){try{var t=localStorage.getItem('hub.theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}var c=localStorage.getItem('hub.sidebar');window.__hubSidebar=c;}catch(e){}})();
@@ -4067,13 +4098,19 @@ function breakdownItems(obj, maxSlices = 5) {
   if (rest.length) items.push({ label: `Other (${rest.length})`, value: rest.reduce((a, [, v]) => a + v, 0), color: 'var(--c-other)' });
   return items;
 }
+function txCatSelect(x) {
+  const cur = x.type === 'Transfer' ? 'Transfer|Transfer' : `${x.type}|${x.category}`; const spend = categories().slice(); const inc = INCOME_CATEGORIES.slice();
+  if (x.type === 'Expense' && !spend.includes(x.category)) spend.push(x.category); if (x.type === 'Income' && !inc.includes(x.category)) inc.push(x.category);
+  const o = (v, l) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
+  return `<select class="select sm" data-txf="cat" aria-label="Category"><optgroup label="Expenses">${spend.map(c => o('Expense|' + c, c)).join('')}</optgroup><optgroup label="Income">${inc.map(c => o('Income|' + c, c)).join('')}</optgroup><optgroup label="Neither">${o('Transfer|Transfer', 'Transfer / card payment')}</optgroup></select>`;
+}
 function financeBreakdown(month) {
   const tx = Fin.tx(month); const exp = {}, inc = {};
   tx.filter(t => t.type === 'Expense').forEach(t => { exp[t.category] = (exp[t.category] || 0) + Fin.signed(t); });
   tx.filter(t => t.type === 'Income').forEach(t => { inc[t.category] = (inc[t.category] || 0) + (t.amount || 0); });
   const ei = breakdownItems(exp), ii = breakdownItems(inc);
   const card = (title, items, empty, center) => `<div class="card"><div class="card-head"><h3>${title}</h3><span class="small muted">${esc(D.monthLabel(month))}</span></div>${items.length ? Charts.donut(items, { fmt: money, centerLabel: center, label: title }) : `<div class="empty small">${icon('chart')}<p>${empty}</p></div>`}</div>`;
-  return `<div class="grid grid-2">${card('Where the money went', ei, 'No spending recorded this month.', 'Spent')}${card('Where the money came from', ii, 'No income recorded this month.', 'Income')}</div>`;
+  return `<div class="grid grid-2">${card('Expenses', ei, 'No expenses recorded this month.', 'Spent')}${card('Income', ii, 'No income recorded this month.', 'Income')}</div>`;
 }
 function cashflowChart(month) {
   const months = Array.from({ length: 6 }, (_, i) => D.addMonths(month, i - 5)); const inc = [], sp = [];
@@ -4115,7 +4152,13 @@ registerPage({
       const type = UI.get('finType') || 'All'; const cat = UI.get('finCat') || 'All';
       const list = Fin.tx(month).filter(x => (type === 'All' || x.type === type) && (cat === 'All' || x.category === cat)).sort(byKey('date', -1));
       body = `<div class="stack"><div class="row"><div class="segmented">${['All', 'Expense', 'Income', 'Transfer'].map(x => `<button type="button" aria-pressed="${x === type}" data-act="setUi" data-k="finType" data-v="${x}">${x}</button>`).join('')}</div><select class="select sm" style="width:auto" aria-label="Category filter" data-ui="finCat"><option value="All">All categories</option>${optList(categories().concat(INCOME_CATEGORIES, ['Transfer']), cat)}</select><button class="btn sm" type="button" data-act="new" data-col="transactions">${icon('plus')} Transaction</button><button class="btn sm" type="button" data-act="finImport">${icon('upload')} Import statement</button></div>
-        <div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Account</th><th class="r">Amount</th><th></th></tr></thead><tbody>${list.length ? list.map(x => `<tr><td class="num">${esc(D.fmt(x.date))}</td><td><span class="title" data-act="edit" data-col="transactions" data-id="${x.id}" style="cursor:pointer;font-weight:500">${esc(x.description || x.category)}</span> ${x.refund ? '<span class="pill info">Refund</span>' : ''}${x.type === 'Transfer' ? '<span class="pill">Transfer</span>' : ''}${demoTag(x)}</td><td>${esc(x.category)}</td><td class="small muted">${esc(x.account || '')}${x.toAccount ? ' → ' + esc(x.toAccount) : ''}</td><td class="r" style="${x.type === 'Income' || x.refund ? 'color:var(--ok)' : x.type === 'Transfer' ? 'color:var(--muted)' : ''}">${x.type === 'Income' || x.refund ? '+' : x.type === 'Transfer' ? '' : '−'}${money(x.amount)}</td><td>${menuBtn('transactions', x.id)}</td></tr>`).join('') : `<tr><td colspan="6">${emptyState('No transactions this month. Add an expense in a few seconds with the Expense button.')}</td></tr>`}</tbody></table></div></div>`;
+        ${list.length ? `<div class="tx-list"><div class="tx-row tx-h tiny faint" aria-hidden="true"><span>Date</span><span>Description</span><span>Category</span><span class="r">Amount</span><span></span></div>${list.map(x => `<div class="tx-row ${x.type === 'Income' ? 'inc' : x.type === 'Transfer' ? 'tfr' : ''}" data-tx="${x.id}">
+          <input class="input sm" type="date" data-txf="date" value="${esc(x.date)}" aria-label="Date">
+          <div class="tx-desc"><input class="input sm" data-txf="description" value="${esc(x.description || '')}" placeholder="${esc(x.category)}" aria-label="Description">${x.refund ? '<span class="pill info">Refund</span>' : ''}${demoTag(x)}${x.account ? `<span class="tiny faint">${esc(x.account)}${x.toAccount ? ' → ' + esc(x.toAccount) : ''}</span>` : ''}</div>
+          ${txCatSelect(x)}
+          <div class="tx-amt"><span class="tx-sign">${x.type === 'Income' || x.refund ? '+' : x.type === 'Transfer' ? '' : '−'}</span><input class="input sm num" type="text" inputmode="decimal" data-txf="amount" value="${Number(x.amount || 0).toFixed(2)}" aria-label="Amount"></div>
+          <div class="tx-acts"><button class="btn icon ghost sm" type="button" data-act="edit" data-col="transactions" data-id="${x.id}" aria-label="All details" title="All details (account, refund, note)">${icon('edit')}</button><button class="btn icon ghost sm" type="button" data-act="txDelete" data-id="${x.id}" aria-label="Delete">${icon('trash')}</button></div>
+        </div>`).join('')}</div><p class="tiny faint">Change anything right here — it saves as you go. The pencil opens the account, refund and note.</p>` : emptyState('No transactions this month. Import a statement, or add an expense with the Expense button.')}</div>`;
     } else if (tab === 'budgets') {
       const rows = Fin.budgetRows(month);
       body = `<div class="card stack"><div class="row between"><p class="small muted">Each month keeps its own budget; past months are never changed by edits here.</p><div class="row"><button class="btn sm" type="button" data-act="budgetCopy">${icon('copy')} Copy last month</button><button class="btn sm ghost" type="button" data-act="categoriesEdit">Edit categories</button></div></div>
@@ -4138,6 +4181,14 @@ registerPage({
   },
   mount(root) {
     root.addEventListener('change', e => {
+      const f = e.target.closest('[data-txf]'); if (f) {
+        const id = f.closest('[data-tx]').dataset.tx; const t = Store.get('transactions', id); if (!t) return; const k = f.dataset.txf; const patch = {};
+        if (k === 'cat') { const [type, category] = f.value.split('|'); patch.type = type; patch.category = category; if (type !== 'Expense') patch.refund = false; }
+        else if (k === 'amount') { const v = FinImport.parseAmount(f.value); if (!(v > 0 || v < 0)) { f.value = Number(t.amount).toFixed(2); toast('Enter an amount greater than zero'); return; } patch.amount = Math.abs(v); }
+        else if (k === 'date') { if (!f.value) { f.value = t.date; return; } patch.date = f.value; }
+        else patch[k] = f.value.trim();
+        Store.patch('transactions', id, patch); if (k === 'date' && D.monthKey(patch.date) !== Fin.month()) toast(`Moved to ${D.monthLabel(D.monthKey(patch.date))}`); return;
+      }
       const b = e.target.closest('[data-budget]'); if (b) { const m = Fin.month(); const cat = b.dataset.budget; const v = b.value === '' ? null : Number(b.value); const id = Fin.budgetId(m, cat); if (v == null) { if (Store.get('budgets', id)) Store.remove('budgets', id); } else Store.put('budgets', { id, month: m, category: cat, planned: v }); return; }
       const u = e.target.closest('[data-ui]'); if (u) { UI.set(u.dataset.ui, u.value); bump(); return; }
       const r = e.target.closest('[data-mreview]'); if (r) { const m = Fin.month(); const rec = Store.get('months', m) || { id: m }; const money_ = Object.assign({}, rec.money || {}, { [r.dataset.mreview]: r.value, updatedAt: Date.now() }); Store.put('months', Object.assign({}, rec, { money: money_ }), { silent: true }); Sync.schedule(); SaveStatus.saving(); }
@@ -4307,7 +4358,7 @@ const FinImport = {
     const desc = ' ' + row.description.toLowerCase().replace(/\s+/g, ' ') + ' ';
     // money in or out? Credit cards list purchases as positive amounts.
     const out = isCard ? row.amount > 0 : row.amount < 0; const amount = Math.abs(row.amount);
-    const learned = FinImport.rules()[FinImport.key(row.description)];
+    const learned = null; // each line is judged on its own
     if (!learned && /(visa|mastercard|master card|amex|american express|credit card|\bmc\b)/.test(desc) && /payment|pymt|pmt/.test(desc)) return { type: 'Transfer', category: 'Transfer', amount };
     if (learned) return Object.assign({ amount, refund: learned.type === 'Expense' && !out, learned: true }, learned);
     for (const [type, category, words] of FIN_RULES) {
@@ -4384,12 +4435,12 @@ function finImpReview() {
     <div class="row-nw between wrap"><div class="small muted">${esc(finImp.name)} · ${plural(rows.length, 'line')} found${dups ? ` · ${dups} already in your Life Hub (unticked)` : ''}</div>
       <div class="row-nw"><label class="small muted" for="fiAcct">Account</label><select class="select sm" id="fiAcct" style="width:auto"><option value="">— not set —</option>${optList(accountNames(), finImp.account || '')}</select><button class="btn ghost sm" type="button" data-act="fiFlip" title="Use if spending shows up as income">${icon('refresh')} Flip in/out</button></div></div>
     <div id="fiSum">${finImpSummary()}</div>
-    ${guesses ? `<div class="notice small">${plural(guesses, 'line')} couldn't be matched and ${guesses === 1 ? 'is' : 'are'} marked <span class="pill warn">check</span>. Pick a category once and the Life Hub remembers that place next time.</div>` : ''}
+    ${guesses ? `<div class="notice small">${plural(guesses, 'line')} couldn't be matched and ${guesses === 1 ? 'is' : 'are'} marked <span class="pill warn">check</span>. Pick the right category for each one.</div>` : ''}
     <div class="fi-list">${rows.map(r => `<div class="fi-row ${r.on ? '' : 'off'} ${r.type === 'Income' ? 'inc' : r.type === 'Transfer' ? 'tfr' : ''}" data-row="${r.i}">
       <input type="checkbox" class="fi-on" data-fi="${r.i}" ${r.on ? 'checked' : ''} aria-label="Import ${esc(r.description)}">
-      <div class="fi-main"><div class="fi-desc">${esc(r.description || '(no description)')}${r.guess ? ' <span class="pill warn">check</span>' : ''}${r.refund ? ' <span class="pill info">refund</span>' : ''}${r.dup === 'yes' ? ' <span class="pill">already added</span>' : r.dup === 'maybe' ? ' <span class="pill">possible duplicate</span>' : ''}</div><div class="fi-date">${esc(D.fmt(r.date))}</div></div>
+      <div class="fi-main"><div class="fi-desc"><input class="input sm fi-dtext" data-fi="${r.i}" value="${esc(r.description || '')}" aria-label="Description">${r.guess ? ' <span class="pill warn">check</span>' : ''}${r.refund ? ' <span class="pill info">refund</span>' : ''}${r.dup === 'yes' ? ' <span class="pill">already added</span>' : r.dup === 'maybe' ? ' <span class="pill">possible duplicate</span>' : ''}</div><div class="fi-date">${esc(D.fmt(r.date))}</div></div>
       ${finImpSelect(r)}
-      <div class="fi-amt num">${r.type === 'Income' || r.refund ? '+' : r.type === 'Transfer' ? '' : '−'}${money(r.amount)}</div></div>`).join('')}</div>
+      <div class="fi-amt num">${r.type === 'Income' || r.refund ? '+' : r.type === 'Transfer' ? '' : '−'}<input class="input sm num fi-atext" data-fi="${r.i}" inputmode="decimal" value="${r.amount.toFixed(2)}" aria-label="Amount"></div></div>`).join('')}</div>
   </div>`;
 }
 function finImpStart() {
@@ -4397,7 +4448,7 @@ function finImpStart() {
     <p class="small muted">Download your statement from online banking and drop it here. Every line is sorted into <b>income</b>, <b>spending</b> or a <b>transfer</b> (like a card payment), and given a category — food, sports, shopping and so on. You check it before anything is saved.</p>
     <label class="fi-drop" for="fiFile" id="fiDrop">${icon('upload')}<b>Choose a statement</b><span class="small muted">CSV works best · PDF works for most banks</span><input type="file" id="fiFile" accept=".csv,.tsv,.txt,.pdf,text/csv,application/pdf" hidden></label>
     <details class="disclose small"><summary>Or paste the text instead</summary><textarea class="textarea mt" id="fiPaste" rows="6" placeholder="Copy the transaction list from your bank's website and paste it here"></textarea><div class="row mt"><button class="btn" type="button" data-act="fiPasteGo">Read pasted text</button></div></details>
-    <details class="disclose small"><summary>Where do I get the CSV?</summary><ul class="howto"><li><b>RBC, TD, CIBC, BMO, Scotiabank:</b> open the account online → <i>Download</i> or <i>Export transactions</i> → choose CSV / Excel / "Spreadsheet" → pick the dates.</li><li><b>Credit cards</b> work the same way from the card's page.</li><li>On iPhone, save the file to Files, then choose it here.</li></ul></details>
+    <details class="disclose small"><summary>Where do I get the CSV?</summary><ul class="howto"><li><b>RBC, TD, CIBC, BMO, Scotiabank:</b> open the account online → <i>Download</i> or <i>Export transactions</i> → choose CSV / Excel / "Spreadsheet" → pick the dates.</li><li><b>Credit cards</b> work the same way from the card's page.</li><li>On iPhone, save the file to Files, then choose it here.</li><li>You can change the name, amount and category of any line before importing, and edit them any time after in Transactions.</li></ul></details>
     <p class="tiny faint">The statement is read on your device. Only the transactions you import are saved — never the file itself or your account number.</p>
   </div>`;
 }
@@ -4412,10 +4463,11 @@ function openFinImport() {
       const sel = e.target.closest('.fi-cat'); if (sel) {
         const [type, category] = sel.value.split('|'); const r = finImp.rows[+sel.dataset.fi]; const k = FinImport.key(r.description);
         // the same place elsewhere in this statement follows along, and it's remembered for next time
-        finImp.rows.filter(x => FinImport.key(x.description) === k).forEach(x => { x.type = type; x.category = category; x.guess = false; x.refund = type === 'Expense' && x.refund; });
-        const rules = Object.assign({}, FinImport.rules(), { [k]: { type, category } }); Settings.set({ finRules: rules });
+        r.type = type; r.category = category; r.guess = false; r.refund = type === 'Expense' && r.refund; void k;
         const sc = body.scrollTop; body.innerHTML = finImpReview(); body.scrollTop = sc; finImpRefresh(); return;
       }
+      const dt = e.target.closest('.fi-dtext'); if (dt) { finImp.rows[+dt.dataset.fi].description = dt.value.trim(); return; }
+      const at = e.target.closest('.fi-atext'); if (at) { const v = FinImport.parseAmount(at.value); const r = finImp.rows[+at.dataset.fi]; if (v) r.amount = Math.abs(v); at.value = r.amount.toFixed(2); finImpRefresh(); return; }
       if (e.target.id === 'fiAcct') finImp.account = e.target.value;
     });
     const drop = $('#fiDrop', ov);
@@ -4453,6 +4505,9 @@ Object.assign(Actions, {
     finImpModal.close(); UI.set('finMonth', top); UI.set('finance', 'overview'); if (App.route !== 'finance') App.go('finance'); else bump();
     toast(`Imported ${plural(made.length, 'transaction')}`, { undo: () => { made.forEach(t => Store.remove('transactions', t.id, { silent: true })); bump(); } });
   },
+});
+Object.assign(Actions, {
+  async txDelete(d) { const t = Store.get('transactions', d.id); if (!t) return; Store.remove('transactions', d.id); toast('Transaction deleted', { undo: () => Store.put('transactions', t) }); },
 });
 /* ===== research.js ===== */
 /* MSc & Research: priorities, experiments, literature, supervisor meetings, templates, notes */
