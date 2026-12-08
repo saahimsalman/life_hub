@@ -1351,6 +1351,223 @@ select.select.sm,.fi-row select.select,.tx-row select.select{background-position
 .h-gsec .h-tgt .input{width:64px}
 .h-gsec .h-tasks{gap:6px}
 @media (max-width:640px){.h-gsec .h-task{grid-template-columns:20px minmax(0,1fr) auto auto;border-bottom:0;padding-bottom:0}.h-ghead .h-gname{min-width:0;flex:1 1 100%}}
+
+/* ---------- Spaces (project & hobby pages) ---------- */
+.warn-text{color:var(--warn)!important}
+.nav-label{display:flex;align-items:center;justify-content:space-between}
+.nav-add{background:none;border:0;color:var(--faint);cursor:pointer;padding:2px;border-radius:6px;display:grid;place-items:center}
+.nav-add:hover{background:var(--surface-2);color:var(--text)} .nav-add svg{width:13px;height:13px}
+.nav-proj .nav-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin:0 4px 0 3px}
+.nav-proj span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar.collapsed .nav-proj .nav-dot{display:block!important;margin:0 auto}
+.pj-dot{width:11px;height:11px;border-radius:50%;background:var(--pc);flex:0 0 auto;display:inline-block}
+.pj-dot.big{width:22px;height:22px;border:0;cursor:pointer;box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 22%,transparent);transition:transform .15s}
+.pj-dot.big:hover{transform:scale(1.12)}
+.pj-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pj-card{display:flex;flex-direction:column;gap:10px;cursor:pointer;border-top:3px solid var(--pc);transition:transform .15s,box-shadow .15s}
+.pj-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md,0 6px 18px rgba(0,0,0,.08))}
+.pj-ct{display:flex;align-items:center;gap:8px}
+.pj-ct b{font-size:1.02rem}
+.pj-meta:empty{display:none}
+.pj-pr{gap:8px}
+.pj-next{display:flex;align-items:center;gap:8px;font-size:.9rem;min-height:24px}
+.pj-next .cb{flex:0 0 auto}
+.pj-foot{border-top:1px solid var(--line);padding-top:8px;display:flex;align-items:center;gap:4px}
+.pj-foot svg{width:12px;height:12px}
+.pj-page{display:flex;flex-direction:column;gap:14px}
+.pj-top{display:flex;align-items:center;gap:6px;margin:-4px 0 -4px -8px}
+.pj-head{display:flex;align-items:center;gap:14px}
+.pj-name{flex:1;min-width:0;font-family:var(--font-display,inherit);font-size:2rem;font-weight:500;border:0;background:transparent;color:var(--text);padding:4px 6px;margin-left:-6px;border-radius:8px;letter-spacing:-.01em}
+.pj-name:hover{background:var(--surface-2)} .pj-name:focus{outline:2px solid color-mix(in srgb,var(--pc) 50%,transparent);background:var(--surface)}
+.pj-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pj-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:4px 6px 4px 10px;font-size:.78rem;color:var(--muted)}
+.pj-chip.on{border-color:color-mix(in srgb,var(--pc) 45%,var(--line))}
+.pj-chip>span{white-space:nowrap}
+.pj-chip .select,.pj-chip .input{border-color:transparent;background-color:transparent;font-size:.86rem;color:var(--text);min-height:28px;padding-top:2px;padding-bottom:2px;max-width:230px;width:auto}
+.pj-chip .select:hover,.pj-chip .input:hover{background-color:var(--surface-2)}
+.pj-outcome{width:100%;border:0;border-bottom:1px dashed var(--line);background:transparent;color:var(--text);font:inherit;font-size:1rem;padding:6px 2px}
+.pj-outcome:focus{outline:0;border-bottom-color:var(--pc)}
+.pj-outcome::placeholder{color:var(--faint);font-style:italic}
+.pj-prog{display:flex;align-items:center;gap:10px}
+.pj-prog .progress>div,.pj-pr .progress>div{background:var(--pc)}
+.pj-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:16px;align-items:start}
+.pj-side{display:flex;flex-direction:column;gap:16px;position:sticky;top:76px}
+.pj-notes{min-height:420px;display:flex;flex-direction:column;gap:8px}
+.pj-notes h3 svg,.sp-links h3 svg,.pj-side h3 svg{width:16px;height:16px;vertical-align:-3px;color:var(--pc,var(--accent))}
+.space-doc{flex:1}
+.space-doc .be{min-height:340px}
+.quickadd.sm{gap:6px}
+.pj-tasks .item{padding:6px 0}
+.pj-attach{color:var(--muted)}
+.proj-pill{display:inline-flex;align-items:center;gap:5px;border:0;cursor:pointer;font:inherit;font-size:inherit}
+.proj-pill i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.proj-pill svg{width:11px;height:11px}
+.sp-ll{display:flex;flex-direction:column;gap:2px}
+.sp-link{display:flex;align-items:center;gap:4px;border-radius:10px}
+.sp-link:hover{background:var(--surface-2)}
+.sp-la{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 6px;color:inherit;text-decoration:none}
+.sp-fav{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc,var(--accent)) 16%,var(--surface));color:var(--pc,var(--accent));font-weight:700;font-size:.8rem;flex:0 0 auto}
+.sp-lt{display:flex;flex-direction:column;min-width:0}
+.sp-lt b{font-weight:500;font-size:.9rem}
+.sp-lt small{color:var(--muted);font-size:.74rem}
+.sp-la:hover b{text-decoration:underline}
+.hp-list{display:flex;flex-direction:column}
+.hp-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hp-row:last-child{border-bottom:0}
+.hp-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.hp-t{display:flex;flex-direction:column;min-width:0}
+.hp-t small{font-size:.78rem}
+.hp-ring .ring{--ring-c:var(--pc)}
+.be-static a,.be a{color:var(--accent-ink,var(--accent));text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+@media (max-width:900px){.pj-grid{grid-template-columns:1fr}.pj-side{position:static;order:-1}}
+@media (max-width:640px){.pj-name{font-size:1.55rem}.pj-chip{flex:1 1 calc(50% - 8px);min-width:0}.pj-chip .select,.pj-chip .input{max-width:none;flex:1;min-width:0}.pj-head{gap:10px}}
+.pj-tasks .item .meta:has(> .prio:only-child),.pj-side .item .meta:has(> .prio:only-child){display:none}
+@media (max-width:640px){.pj-chip.wide{flex:1 1 100%}.hide-sm{display:none}}
+/* hobby pages */
+.hb-cover{height:190px;border-radius:var(--radius);background-size:cover;background-position:center;margin-bottom:-6px}
+.hb-ic{width:40px;height:40px;border-radius:12px;background:var(--t-hobbies);display:grid;place-items:center;flex:0 0 auto}
+.hb-ic svg{width:20px;height:20px}
+.hb-stat{color:var(--text);font-weight:500;padding-right:6px;font-size:.86rem}
+.hb-qa .input.num{width:64px;flex:0 0 auto}
+.hb-logs{display:flex;flex-direction:column}
+.hb-log{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+.hb-log:last-child{border-bottom:0}
+.hb-lb{flex:1;min-width:0;display:flex;gap:10px;align-items:baseline;background:none;border:0;padding:8px 2px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.hb-ld{font-size:.74rem;color:var(--muted);min-width:64px;flex:0 0 auto}
+.hb-lt{font-size:.9rem;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hb-proj{display:flex;align-items:center;gap:8px;width:100%;background:var(--surface-2);border:0;border-radius:10px;padding:8px 10px;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.hb-proj:hover{background:color-mix(in srgb,var(--pc) 14%,var(--surface-2))}
+.hb-page p.small svg{width:13px;height:13px;vertical-align:-2px}
+/* goals board */
+.gl-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.gl-col{background:var(--surface-2);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;min-height:120px}
+.gl-ch{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.gl-ch h3{font-size:.95rem;margin:0}
+.gl-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.gl-card.muted-card{opacity:.75}
+.gl-top{display:flex;align-items:flex-start;gap:6px}
+.gl-title{flex:1;min-width:0;background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:600;color:var(--text);cursor:pointer;line-height:1.3}
+.gl-title:hover{text-decoration:underline}
+.gl-star{background:none;border:0;padding:2px;color:var(--faint);cursor:pointer;flex:0 0 auto}
+.gl-star svg{width:16px;height:16px} .gl-star.on{color:var(--warn)} .gl-star.on svg{fill:currentColor}
+.gl-why{font-size:.82rem;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gl-pr{display:flex;align-items:center;gap:8px} .gl-pr .progress{flex:1}
+.gl-ps{display:flex;flex-wrap:wrap;gap:4px}
+.gl-add .input{background:transparent;border-style:dashed}
+.gl-add .input:focus{background:var(--surface);border-style:solid}
+.gl-rest{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.gl-focus ol{margin:6px 0 8px;padding-left:20px;font-size:1.02rem;display:grid;gap:4px}
+/* monthly review */
+.mr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mr-head strong{font-size:1.15rem}
+.mr-qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mr-q{display:flex;flex-direction:column;gap:8px}
+.mr-q label{font-weight:600;display:flex;align-items:center;gap:6px}
+.mr-q label svg{width:15px;height:15px;color:var(--accent)}
+.mr-q .textarea{border-color:transparent;background:var(--surface-2);min-height:90px}
+.mr-areas{display:flex;flex-direction:column}
+.mr-area{display:grid;grid-template-columns:minmax(150px,220px) auto minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mr-area:last-child{border-bottom:0}
+.mr-an{display:flex;align-items:center;gap:8px;min-width:0}
+.mr-an b{font-weight:500;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-ic{width:26px;height:26px;border-radius:8px;background:var(--ac);display:grid;place-items:center;flex:0 0 auto}
+.mr-ic svg{width:14px;height:14px}
+.mr-scale{display:flex;align-items:center;gap:4px}
+.mr-scale button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer;transition:all .15s}
+.mr-scale button:hover{border-color:var(--accent)}
+.mr-scale button.on{background:color-mix(in srgb,var(--accent) 35%,var(--surface));border-color:transparent;color:var(--text)}
+.mr-scale button.cur{background:var(--accent);color:var(--on-accent,#fff)}
+.mr-lbl{min-width:70px;padding-left:6px;color:var(--muted)}
+.mr-note{border-color:transparent;background:transparent}
+.mr-note:hover,.mr-note:focus{background:var(--surface);border-color:var(--line)}
+.mr-goals{display:flex;flex-direction:column}
+.mr-goal{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mr-goal:last-child{border-bottom:0}
+.mr-focus{display:flex;align-items:center;gap:10px}
+.mr-focus .num{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-weight:600;font-size:.85rem;flex:0 0 auto}
+@media (max-width:1100px){.gl-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.mr-qs{grid-template-columns:1fr}.mr-area{grid-template-columns:1fr auto;row-gap:4px}.mr-area .mr-note{grid-column:1/-1}.mr-goal{grid-template-columns:1fr}.mr-goal .tiny{display:none}}
+@media (max-width:640px){.gl-board{grid-template-columns:1fr}.mr-scale button{width:28px;height:28px}.mr-lbl{display:none}}
+/* tasks: sections + groups */
+.tk-qa{flex-wrap:wrap}
+.tk-qa .input{flex:1 1 260px}
+.tk-qa .select{width:auto;max-width:190px}
+.tk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tk-for{display:inline-flex;align-items:center;gap:8px}
+.tk-for .select{width:auto;max-width:240px}
+.tk-secs{display:flex;flex-direction:column;gap:12px}
+.tk-sec{padding:0}
+.tk-sec>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;cursor:pointer;list-style:none;user-select:none}
+.tk-sec>summary::-webkit-details-marker{display:none}
+.tk-sec>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(-45deg);transition:transform .2s;margin-left:6px}
+.tk-sec[open]>summary::after{transform:rotate(45deg)}
+.tk-h{display:flex;align-items:center;gap:8px;font-weight:600;flex:1}
+.tk-h svg{width:16px;height:16px;color:var(--muted)}
+.tk-n{background:var(--surface-2);border-radius:99px;padding:1px 9px;font-size:.78rem;color:var(--muted)}
+.tk-n:empty{display:none}
+.tk-sec>.list{padding:0 16px 10px;border-top:1px solid var(--line)}
+.tk-overdue .tk-h,.tk-overdue .tk-h svg{color:var(--danger)}
+.tk-today{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.tk-today .tk-h svg{color:var(--accent)}
+.tk-empty{padding:10px 0;margin:0}
+.tk-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.tk-group{border-top:3px solid var(--pc);display:flex;flex-direction:column;gap:6px}
+.tk-gh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tk-gt{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--text);cursor:pointer;min-width:0}
+button.tk-gt:hover{text-decoration:underline}
+.tk-group .quickadd .input{background:transparent;border-style:dashed}
+.tk-group .quickadd .input:focus{background:var(--surface);border-style:solid}
+@media (max-width:640px){.tk-qa .select{flex:1 1 40%;max-width:none}.tk-qa .btn.primary{flex:1}.tk-for{width:100%}.tk-for .select{flex:1;max-width:none}.tk-bar .segmented{width:100%}.tk-bar .segmented button{flex:1}}
+/* project notes */
+.pj-notes{min-height:0}
+.pn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pn-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:12px 12px 10px;cursor:pointer;min-height:150px;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
+.pn-card:hover{border-color:color-mix(in srgb,var(--pc) 45%,var(--line));transform:translateY(-1px)}
+.pn-t{display:flex;align-items:center;gap:6px}
+.pn-t b{flex:1;min-width:0;font-size:.95rem}
+.pn-t .btn{margin:-4px -4px -4px 0}
+.pn-img{height:70px;border-radius:8px;background-size:cover;background-position:center}
+.pn-p{margin:0;font-size:.84rem;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.pn-f{margin-top:auto}
+.pn-add{align-items:center;justify-content:center;border:1.5px dashed var(--line);background:transparent;color:var(--muted)}
+.pn-add svg{width:20px;height:20px}
+.pn-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:36px 20px;border:1.5px dashed var(--line);border-radius:14px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+.pn-empty svg{width:26px;height:26px;color:var(--pc)} .pn-empty b{color:var(--text)} .pn-empty span{font-size:.86rem;max-width:420px}
+.pn-empty:hover{border-color:var(--pc)}
+.tk-bar .segmented button{white-space:nowrap}
+/* hobby page v2 */
+.hb-box h3 svg,.hb-page h3 svg{width:16px;height:16px;vertical-align:-3px;color:var(--accent)}
+.hb-rows{display:flex;flex-direction:column}
+.hb-row{display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
+.hb-row:last-child{border-bottom:0}
+.hb-row.done{color:var(--muted);font-size:.9rem;padding:6px 0}
+.hb-row.done a{color:inherit}
+.hb-in{flex:1;min-width:0;border:1px solid transparent;background:transparent;color:var(--text);font:inherit;font-size:.92rem;padding:6px 6px;border-radius:8px}
+.hb-in:hover{background:var(--surface-2)} .hb-in:focus{outline:0;border-color:var(--line);background:var(--surface)}
+.hb-price{width:72px;flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:.86rem;padding:6px;border-radius:8px;text-align:right}
+.hb-price:hover{background:var(--surface-2)} .hb-price:focus{outline:0;border-color:var(--line);background:var(--surface);color:var(--text)}
+.hb-stage{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:99px;padding:3px 9px 3px 7px;font:inherit;font-size:.72rem;cursor:pointer;white-space:nowrap;flex:0 0 auto;min-width:104px;background:var(--surface-2);color:var(--muted);transition:background .2s}
+.hb-stage svg{width:12px;height:12px}
+.hb-sk.s1 .hb-stage{background:color-mix(in srgb,var(--warn) 22%,var(--surface));color:var(--text)}
+.hb-sk.s2 .hb-stage{background:var(--ok-soft);color:var(--ok)}
+.hb-sk.s2 .hb-in{color:var(--muted)}
+.hb-skbar{display:flex;gap:3px;height:6px}
+.hb-skbar i{flex:1;border-radius:99px;background:var(--surface-2)}
+.hb-skbar i.s1{background:color-mix(in srgb,var(--warn) 55%,var(--surface))}
+.hb-skbar i.s2{background:var(--ok)}
+.hb-buy .chipbtn{flex:0 0 auto}
+.hb-mini{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}
+.hb-mini svg{width:11px;height:11px;vertical-align:-1px}
+.hb-mini i{width:3px;height:3px;border-radius:50%;background:var(--faint);margin:0 3px}
+.hb-grid .pj-main{display:flex;flex-direction:column}
+@media (max-width:640px){.hb-stage{min-width:0}.hb-stage span{display:none}.hb-buy .chipbtn span,.hb-buy .chipbtn{font-size:.72rem}.hb-price{width:58px}}
+@media (max-width:900px){.pj-grid{grid-template-columns:minmax(0,1fr)}
+  .hb-grid{display:flex;flex-direction:column;gap:16px}.hb-grid>.pj-main,.hb-grid>.pj-side{display:contents}
+  .hb-o1{order:1}.hb-o2{order:2}.hb-o3{order:3}.hb-o4{order:4}.hb-o5{order:5}.hb-o6{order:6}.hb-o7{order:7}}
+.hb-row{min-width:0}
+.pj-page>*,.hb-grid,.hb-grid .card{min-width:0}.hb-in{width:0}
+@media (max-width:900px){.hb-grid{align-items:stretch}}
+@media (max-width:640px){.hb-buy .chipbtn span{display:none}}
 </style>
 <script>
 (function(){try{var t=localStorage.getItem('hub.theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}var c=localStorage.getItem('hub.sidebar');window.__hubSidebar=c;}catch(e){}})();
@@ -1683,7 +1900,10 @@ const ICONS = {
   heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   layers: '<path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',
+  circle: '<circle cx="12" cy="12" r="7"/>',
   flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  bag: '<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   gift: '<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
   dumbbell: '<path d="M6 5v14M18 5v14M3 8v8M21 8v8M6 12h12"/>',
   minus: '<path d="M5 12h14"/>',
@@ -1774,8 +1994,14 @@ function closeMenus() { $$('.menu').forEach(m => m.remove()); document.removeEve
 
 /* ---------------- forms ---------------- */
 function optList(options, v) {
-  return (options || []).map(o => { const val = typeof o === 'object' ? o.value : o; const lab = typeof o === 'object' ? o.label : o; return `<option value="${esc(val)}" ${String(val) === String(v ?? '') ? 'selected' : ''}>${esc(lab)}</option>`; }).join('');
+  let grp = null; let out = (options || []).map(o => { const val = typeof o === 'object' ? o.value : o; const lab = typeof o === 'object' ? o.label : o; let pre = '';
+    if (o && typeof o === 'object' && o.group !== undefined && o.group !== grp) { pre = (grp !== null ? '</optgroup>' : '') + `<optgroup label="${esc(o.group)}">`; grp = o.group; }
+    return pre + `<option value="${esc(val)}" ${String(val) === String(v ?? '') ? 'selected' : ''}>${esc(lab)}</option>`; }).join('');
+  if (grp !== null) out += '</optgroup>'; return out;
 }
+/* life areas + active projects in one dropdown; projects carry the value "proj:<id>" */
+function areaOrProjectOptions(includeId) { const ps = typeof Store !== 'undefined' ? Store.all('projects').filter(p => !p.archived && (p.status !== 'Completed' || p.id === includeId)).sort((a, b) => (a.name || '').localeCompare(b.name || '')) : []; return AREA_OPTIONS.map(o => Object.assign({}, o, { group: 'Life areas' })).concat(ps.map(p => ({ value: 'proj:' + p.id, label: p.name, group: 'Projects' }))); }
+function applyAreaOrProject(m) { const v = String(m.area || ''); if (v.startsWith('proj:')) { const p = Store.get('projects', v.slice(5)); m.projectId = p ? p.id : ''; m.area = p ? (p.area || 'other') : 'other'; } else if (Object.prototype.hasOwnProperty.call(m, '__ap')) { m.projectId = ''; } delete m.__ap; return m; }
 function controlHtml(f, v, rec, idPrefix = 'f_') {
   const id = idPrefix + f.key; const req = f.required ? ' required' : '';
   const opts = typeof f.options === 'function' ? f.options(rec) : f.options;
@@ -1988,14 +2214,15 @@ const App = {
   navGroups() {
     const s = Settings.get();
     const pinned = (s.pinned || []).filter(p => Pages[p] && !hiddenModule(p));
-    const main = ['home', 'tasks', 'calendar', 'time'].filter(p => Pages[p] && !hiddenModule(p));
+    const main = ['home', 'tasks', 'projects', 'calendar', 'time'].filter(p => Pages[p] && !hiddenModule(p));
     const areas = AREAS.map(a => a.page).filter(p => !hiddenModule(p));
     const sys = ['start', 'settings'];
-    return [{ label: 'Pinned', items: pinned }, { label: '', items: main }, { label: 'Life areas', items: areas }, { label: '', items: sys }].filter(g => g.items.length);
+    const projs = typeof Projects !== 'undefined' && !hiddenModule('projects') ? Projects.active().sort((a, b) => (a.name || '').localeCompare(b.name || '')).map(p => ({ proj: p })) : [];
+    return [{ label: 'Pinned', items: pinned }, { label: '', items: main }, { label: 'Life areas', items: areas }, { label: 'Projects', items: projs, projects: true }, { label: '', items: sys }].filter(g => g.items.length || g.projects);
   },
   renderNav() {
     const g = $('#navgroups'); if (!g) return;
-    g.innerHTML = this.navGroups().map(gr => `<div class="nav-group">${gr.label ? `<div class="nav-label">${esc(gr.label)}</div>` : ''}${gr.items.map(p => { const pg = Pages[p]; return `<button class="nav-item" type="button" data-act="nav" data-page="${p}" ${p === this.route ? 'aria-current="page"' : ''} title="${esc(pg.title)}">${icon(pg.icon)}<span>${esc(pg.title)}</span></button>`; }).join('')}</div>`).join('');
+    g.innerHTML = this.navGroups().map(gr => `<div class="nav-group">${gr.label ? `<div class="nav-label">${esc(gr.label)}${gr.projects ? `<button type="button" class="nav-add" data-act="projectNew" aria-label="New project" title="New project">${icon('plus')}</button>` : ''}</div>` : ''}${gr.items.map(p => { if (p && p.proj) { const x = p.proj; const cur = this.route === 'projects' && UI.get('projectOpen') === x.id; return `<button class="nav-item nav-proj" type="button" data-act="projectOpen" data-id="${x.id}" ${cur ? 'aria-current="page"' : ''} title="${esc(x.name)}"><span class="nav-dot" style="background:${Projects.color(x)}"></span><span>${esc(x.name)}</span></button>`; } const pg = Pages[p]; return `<button class="nav-item" type="button" data-act="nav" data-page="${p}" ${p === this.route ? 'aria-current="page"' : ''} title="${esc(pg.title)}">${icon(pg.icon)}<span>${esc(pg.title)}</span></button>`; }).join('')}</div>`).join('');
     const theme = Settings.get().theme || 'system';
     $('#themeSeg').innerHTML = ['light', 'dark', 'system'].map(t => `<button type="button" data-act="theme" data-theme="${t}" aria-pressed="${theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
     $$('.bottomnav [data-page]').forEach(b => { if (b.dataset.page === this.route) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -2021,11 +2248,11 @@ const App = {
   moreSheet() {
     const groups = this.navGroups();
     const theme = Settings.get().theme || 'system';
-    const h = Modal.open({ title: 'Go to', html: `<div class="stack">${groups.map(g => `<div>${g.label ? `<div class="eyebrow mb">${esc(g.label)}</div>` : ''}<div class="area-cards">${g.items.map(p => `<button class="area-card" type="button" data-act="nav" data-page="${p}"><span class="ic" style="background:var(--accent-soft);color:var(--accent-ink)">${icon(Pages[p].icon)}</span><span class="nm">${esc(Pages[p].title)}</span></button>`).join('')}</div></div>`).join('')}
+    const h = Modal.open({ title: 'Go to', html: `<div class="stack">${groups.map(g => `<div>${g.label ? `<div class="eyebrow mb">${esc(g.label)}</div>` : ''}<div class="area-cards">${g.items.map(p => p && p.proj ? `<button class="area-card" type="button" data-act="projectOpen" data-id="${p.proj.id}"><span class="ic" style="background:color-mix(in srgb,${Projects.color(p.proj)} 22%,var(--surface))"><span class="nav-dot" style="width:10px;height:10px;border-radius:50%;background:${Projects.color(p.proj)}"></span></span><span class="nm">${esc(p.proj.name)}</span></button>` : `<button class="area-card" type="button" data-act="nav" data-page="${p}"><span class="ic" style="background:var(--accent-soft);color:var(--accent-ink)">${icon(Pages[p].icon)}</span><span class="nm">${esc(Pages[p].title)}</span></button>`).join('')}</div></div>`).join('')}
       <div class="row between"><button class="btn" type="button" data-act="search">${icon('search')} Search</button><div class="segmented" role="group" aria-label="Theme">${['light', 'dark', 'system'].map(t => `<button type="button" data-act="theme" data-theme="${t}" aria-pressed="${theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
       <div class="status-line"><span class="dot"></span><span></span></div></div>` });
     SaveStatus.refresh();
-    h.el.addEventListener('click', e => { if (e.target.closest('[data-act="nav"],[data-act="search"]')) setTimeout(() => h.close(), 0); });
+    h.el.addEventListener('click', e => { if (e.target.closest('[data-act="nav"],[data-act="search"],[data-act="projectOpen"]')) setTimeout(() => h.close(), 0); });
   },
 };
 function bindChange(el, quiet) {
@@ -2155,6 +2382,12 @@ const Blocks = (() => {
 
   /* ---------- sanitising inline HTML (b, i, u, s, code, a, br) ---------- */
   const TAGMAP = { B: 'b', STRONG: 'b', I: 'i', EM: 'i', U: 'u', S: 's', STRIKE: 's', DEL: 's', CODE: 'code', A: 'a', BR: 'br' };
+  /* turn bare web addresses in block HTML into real links (skips text already inside <a>) */
+  const URL_RE = /\b((?:https?:\/\/|www\.)[^\s<>"]*[^\s<>".,;:!?)\]'])/gi;
+  function linkify(html) {
+    if (!html || !/(https?:\/\/|www\.)/i.test(html)) return html || ''; let inA = 0;
+    return String(html).split(/(<[^>]+>)/).map(part => { if (part[0] === '<') { if (/^<a[\s>]/i.test(part)) inA++; else if (/^<\/a>/i.test(part)) inA = Math.max(0, inA - 1); return part; } return inA ? part : part.replace(URL_RE, u => { const href = safeHref(u.replace(/&amp;/g, '&')); return href ? `<a href="${escH(href)}">${u}</a>` : u; }); }).join('');
+  }
   function safeHref(h) { h = String(h || '').trim(); if (/^(https?:|mailto:|tel:)/i.test(h)) return h; if (/^www\./i.test(h)) return 'https://' + h; return ''; }
   function sanitize(html) {
     if (!html) return '';
@@ -2285,7 +2518,7 @@ const Blocks = (() => {
     else if (b.type === 'callout') mk = `<span class="blk-mk blk-ci" contenteditable="false" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 7.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;
     let body;
     if (t.text) {
-      const content = b.type === 'code' ? escH(b.text || '') : (b.html || '');
+      const content = b.type === 'code' ? escH(b.text || '') : linkify(b.html || '');
       const empty = b.type === 'code' ? !(b.text || '') : !textOf(b.html);
       body = `<div class="blk-text${empty ? ' is-empty' : ''}" ${ce} ${b.type === 'code' ? 'spellcheck="false"' : ''} data-ph="${escH(PH[b.type] || '')}" ${ro ? '' : 'role="textbox" aria-multiline="true"'}>${content}</div>`;
     } else if (b.type === 'divider') body = `<div class="blk-hr" ${ro ? '' : 'tabindex="0"'} role="separator"></div>`;
@@ -2715,7 +2948,7 @@ const Blocks = (() => {
       const tog = e.target.closest('.blk-tog'); if (tog) { e.preventDefault(); const id = tog.closest('.blk').dataset.id; const b = B()[idx(id)]; syncFocused(); beforeStructural(); b.open = !b.open; commit(null); const t = textEl(id); if (t) setCaret(t, vlen(t)); return; }
       const plus = e.target.closest('.blk-plus'); if (plus) { e.preventDefault(); const id = plus.closest('.blk').dataset.id; const i = idx(id); syncFocused(); beforeStructural(); const b = B()[i]; let target = b; const empty = TYPES[b.type].text && b.type === 'p' && !textOf(b.html); if (!empty) { target = newBlock('p', { indent: b.indent }); B().splice(subtreeEnd(i), 0, target); render(); } else ed.history.undo.pop(); const t = textEl(target.id); if (t) { t.focus(); document.execCommand('insertText', false, '/'); } return; }
       const grip = e.target.closest('.blk-grip'); if (grip) { e.preventDefault(); syncFocused(); blockMenu(grip.closest('.blk').dataset.id, grip); return; }
-      const a = e.target.closest('.blk-text a'); if (a) { e.preventDefault(); if (e.metaKey || e.ctrlKey) window.open(a.href, '_blank', 'noopener'); else linkPopover(a); return; }
+      const a = e.target.closest('.blk-text a'); if (a) { e.preventDefault(); const sel = window.getSelection(); if (sel && !sel.isCollapsed && a.contains(sel.anchorNode)) return; if (e.altKey) linkPopover(a); else window.open(a.href, '_blank', 'noopener'); return; }
       const fig = e.target.closest('.blk-fig, .blk-hr'); if (fig && !e.target.closest('.blk-cap')) { const id = fig.closest('.blk').dataset.id; selectBlock(id); fig.focus({ preventScroll: true }); return; }
       const bm = e.target.closest('.blk-bm'); if (bm) { e.preventDefault(); if (e.metaKey || e.ctrlKey || isTouch()) window.open(bm.href, '_blank', 'noopener'); else { selectBlock(bm.closest('.blk').dataset.id); openMenuAt('linkpop', null, [{ type: 'open', label: 'Open link', desc: bm.href, glyph: '↗' }, { type: 'edit', label: 'Change link', glyph: '✎' }], bm.getBoundingClientRect(), it => { if (it.type === 'open') window.open(bm.href, '_blank', 'noopener'); else blockAction(bm.closest('.blk').dataset.id, 'editlink'); }, ''); } return; }
       if (e.target === root || e.target.classList.contains('be-tail')) { const last = B()[B().length - 1]; if (last.type === 'p' && !textOf(last.html)) focusBlock(last.id, 0); else { syncFocused(); beforeStructural(); const nb = newBlock('p'); B().push(nb); commit(nb.id, 0); } }
@@ -2738,10 +2971,15 @@ const Blocks = (() => {
       const files = Array.from(cd.files || []).filter(f => /^image\//.test(f.type));
       if (files.length) { e.preventDefault(); beforeStructural(); syncBlock(id); for (const f of files) await addImageFile(f, idx(id), false); return; }
       const text = cd.getData('text/plain'); if (text == null) return; e.preventDefault();
+      if (b.type !== 'code' && !/\n/.test(text.trim())) {
+        const one = text.trim(); const sel = window.getSelection(); const href = /^\S+$/.test(one) ? safeHref(one) : '';
+        if (href && sel && !sel.isCollapsed) { beforeStructural(); document.execCommand('createLink', false, href); syncBlock(id); emit(); return; } // paste a link over selected words
+        if (/(https?:\/\/|www\.)/i.test(one)) { document.execCommand('insertHTML', false, linkify(escH(text.replace(/\n/g, ' '))) + (href ? '&nbsp;' : '')); return; }
+      }
       if (b.type === 'code' || !/\n/.test(text.trim())) { document.execCommand('insertText', false, b.type === 'code' ? text : text.replace(/\n/g, ' ')); return; }
       beforeStructural(); syncBlock(id);
       const c = getCaret(el) || { start: vlen(el) }; const r = rangeFor(el, c.start, vlen(el)); const tmp = document.createElement('div'); tmp.appendChild(r.extractContents()); const tail = sanitize(tmp.innerHTML);
-      const parsed = fromText(text).blocks; b.html = sanitize(el.innerHTML); const wasEmpty = !textOf(b.html).trim();
+      const parsed = fromText(text).blocks.map(x => x.html ? Object.assign(x, { html: linkify(x.html) }) : x); b.html = sanitize(el.innerHTML); const wasEmpty = !textOf(b.html).trim();
       const first = parsed[0]; let rest = parsed.slice(1);
       if (first && TYPES[first.type].text && first.type !== 'code') { if (wasEmpty && b.type === 'p') { b.type = first.type; b.html = first.html || ''; if (first.type === 'todo') b.checked = !!first.checked; if (first.indent) b.indent = Math.min(MAX_INDENT, b.indent + first.indent); } else b.html = sanitize((b.html || '') + (first.html || '')); } else if (first) rest = parsed;
       rest.forEach(x => { x.indent = Math.min(MAX_INDENT, (x.indent || 0) + (TYPES[x.type].list ? b.indent : 0)); });
@@ -2834,6 +3072,16 @@ const Blocks = (() => {
       ids.forEach(id => { const i = idx(id); const b = B()[i]; if (out) { if (b.indent > 0) b.indent--; } else if (i > 0 && b.indent < Math.min(MAX_INDENT, B()[i - 1].indent + 1)) b.indent++; });
       ed.keepMulti = true; render(); ed.keepMulti = false; settle(); emit(); const m = ed.multi; ed.multi = null; setMulti(m.a, m.h);
     }
+    /* typing a web address then a space turns it into a link */
+    function autoLinkBeforeCaret() {
+      const sel = window.getSelection(); if (!sel || !sel.isCollapsed || !sel.rangeCount) return false; const node = sel.anchorNode; if (!node || node.nodeType !== 3) return false;
+      const host = node.parentElement && node.parentElement.closest('.blk-text'); if (!host || !root.contains(host) || host.closest('.blk-code') || node.parentElement.closest('a')) return false;
+      const before = node.data.slice(0, sel.anchorOffset); const m = before.match(/(?:^|\s)((?:https?:\/\/|www\.)[^\s]+)$/i); if (!m) return false;
+      const url = m[1].replace(/[.,;:!?)\]']+$/, ''); const href = safeHref(url); if (!href) return false; const start = before.length - m[1].length;
+      const a = document.createElement('a'); a.href = href; a.textContent = url; const r = document.createRange(); r.setStart(node, start); r.setEnd(node, start + url.length); r.deleteContents(); r.insertNode(a);
+      const sp = document.createTextNode('\u00a0'); a.after(sp); const c = document.createRange(); c.setStart(sp, 1); c.collapse(true); sel.removeAllRanges(); sel.addRange(c);
+      const bl = host.closest('.blk'); if (bl) { syncBlock(bl.dataset.id); emit(); } return true;
+    }
     root.addEventListener('keydown', e => {
       if (e.isComposing || e.keyCode === 229) return; const mod = e.metaKey || e.ctrlKey; const k = e.key;
       if (mod && !e.altKey && !e.shiftKey && k.toLowerCase() === 'a') {
@@ -2841,6 +3089,7 @@ const Blocks = (() => {
         if (!ed.multi && b && b.type === 'code') { const el = bl.querySelector('.blk-text'); const c = el && getCaret(el); if (!(c && c.start === 0 && c.end >= vlen(el))) return; }
         e.preventDefault(); e.stopPropagation(); const vis = visibleIds(); if (vis.length) setMulti(vis[0], vis[vis.length - 1]); return;
       }
+      if (!ed.multi && k === ' ' && !mod && !e.altKey && autoLinkBeforeCaret()) { e.preventDefault(); e.stopPropagation(); return; }
       if (!ed.multi) return;
       if (mod && ['c', 'x', 'v'].includes(k.toLowerCase())) return;
       if (mod && ['z', 'y'].includes(k.toLowerCase())) { clearMulti(); return; }
@@ -2888,7 +3137,8 @@ const Blocks = (() => {
     };
   }
 
-  return { TYPES, FONTS, mount, normalize, fromText, toText, wordCount, isEmpty, hasContent, todos, template, renderStatic, sanitize, textOf };
+  if (typeof document !== 'undefined') document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.be-static a[href]'); if (a) { e.preventDefault(); e.stopPropagation(); window.open(a.href, '_blank', 'noopener'); } }, true);
+  return { linkify, TYPES, FONTS, mount, normalize, fromText, toText, wordCount, isEmpty, hasContent, todos, template, renderStatic, sanitize, textOf };
 })();
 
 /* ===== record.js ===== */
@@ -3124,6 +3374,79 @@ const RecordView = (() => {
 function openRecord(col, id, defaults = {}, opts = {}) { const s = Schemas[col]; if (s && s.customOpen) return s.customOpen(id ? Store.get(col, id) : null, defaults, opts); return RecordView.open(col, id, defaults, opts); }
 function docText(rec, legacyKey) { if (rec && rec.doc && Array.isArray(rec.doc.blocks)) return Blocks.toText(rec.doc); return legacyKey && rec ? String(rec[legacyKey] || '') : ''; }
 
+/* ===== space.js ===== */
+/* Spaces: the shared building blocks for free-form pages (projects, hobbies):
+   an always-open notes canvas, a links list, and small inline editors. */
+'use strict';
+
+const SPACE_COLORS = ['#6f8f73', '#c26f45', '#5f93b5', '#b0739e', '#c9a03d', '#7a7fc0', '#4f9c94', '#a3685a'];
+const Space = {
+  editors: {},           // key -> { host, ed, timer }
+  key(col, id) { return `${col}:${id}`; },
+  /* a placeholder the page's mount() swaps for a live editor (kept alive across re-renders) */
+  docSlot(col, id, placeholder) { return `<div class="space-doc" data-doc-slot="${col}|${id}" data-ph="${esc(placeholder || '')}"></div>`; },
+  mountDocs(root) {
+    const live = new Set();
+    $$('[data-doc-slot]', root).forEach(slot => {
+      const [col, id] = slot.dataset.docSlot.split('|'); const k = Space.key(col, id); const rec = Store.get(col, id); if (!rec) return; live.add(k);
+      let e = Space.editors[k];
+      if (!e) {
+        const host = document.createElement('div'); host.className = 'space-doc-host';
+        const doc = rec.doc || ((Schemas[col] && Schemas[col].docFrom && Schemas[col].docFrom(rec)) || null);
+        e = Space.editors[k] = { host, col, id, timer: null, json: JSON.stringify(rec.doc || null) };
+        e.ed = Blocks.mount(host, { doc, font: rec.docFont, ownerCol: col, ownerId: id, placeholder: slot.dataset.ph || "Write anything — press '/' for headings, to-dos, images…", onChange: () => Space.schedule(k) });
+      } else if (!e.host.contains(document.activeElement)) {
+        const now = JSON.stringify(rec.doc || null); if (rec.doc && now !== e.json) { e.ed.setDoc(rec.doc); e.json = now; } // changed elsewhere
+      }
+      slot.appendChild(e.host);
+      // a background re-render can pull the editor out from under the caret; put the caret back
+      if (e.focused && e.sel && (!document.activeElement || document.activeElement === document.body)) { try { const ce = (e.sel.fn.nodeType === 1 ? e.sel.fn : e.sel.fn.parentElement).closest('[contenteditable]'); if (ce && e.host.contains(ce)) { ce.focus({ preventScroll: true }); const r = document.createRange(); r.setStart(e.sel.an, e.sel.ao); r.setEnd(e.sel.fn, e.sel.fo); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } } catch (x) {} }
+    });
+    Object.keys(Space.editors).forEach(k => { if (!live.has(k)) Space.drop(k); });
+  },
+  schedule(k) { const e = Space.editors[k]; if (!e) return; SaveStatus.saving(); clearTimeout(e.timer); e.timer = setTimeout(() => Space.save(k), 600); },
+  save(k) { const e = Space.editors[k]; if (!e) return; clearTimeout(e.timer); e.timer = null; const doc = e.ed.getDoc(); e.json = JSON.stringify(doc); if (!Store.get(e.col, e.id)) return; const patch = { doc }; ((Schemas[e.col] || {}).docClear || []).forEach(f => { patch[f] = ''; }); Store.patch(e.col, e.id, patch, { silent: true }); Sync.schedule(); },
+  drop(k) { const e = Space.editors[k]; if (!e) return; if (e.timer) Space.save(k); try { e.ed.destroy(); } catch (x) {} delete Space.editors[k]; },
+  flushAll() { Object.keys(Space.editors).forEach(k => { if (Space.editors[k].timer) Space.save(k); }); },
+
+  /* links: [{ id, title, url }] on the record */
+  host(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; } },
+  linksHtml(col, rec, opts = {}) {
+    const links = Array.isArray(rec.links) ? rec.links : [];
+    return `<div class="card stack-s sp-links"><div class="row-nw between"><h3>${icon('link')} Links</h3><span class="faint small num">${links.length || ''}</span></div>
+      ${links.length ? `<div class="sp-ll">${links.map(l => `<div class="sp-link"><a href="${esc(l.url)}" target="_blank" rel="noopener" class="sp-la"><span class="sp-fav">${esc((Space.host(l.url)[0] || '?').toUpperCase())}</span><span class="sp-lt"><b class="truncate">${esc(l.title || Space.host(l.url))}</b><small class="truncate">${esc(Space.host(l.url))}</small></span></a><button type="button" class="btn icon ghost sm" data-act="spLinkMenu" data-col="${col}" data-id="${rec.id}" data-lid="${l.id}" aria-label="Link options">${icon('more')}</button></div>`).join('')}</div>` : `<p class="small muted">${esc(opts.empty || 'Docs, references, sites — paste a link below.')}</p>`}
+      <div class="quickadd sm"><input class="input sm" id="spl_${rec.id}" placeholder="Paste a link (optionally: Title https://…)" data-enter="spLinkAdd" data-col="${col}" data-id="${rec.id}" autocomplete="off"><button class="btn sm" type="button" data-act="spLinkAdd" data-col="${col}" data-id="${rec.id}" aria-label="Add link">${icon('plus')}</button></div></div>`;
+  },
+  parseLink(v) { v = (v || '').trim(); const m = v.match(/(https?:\/\/\S+|www\.\S+)/i); if (!m) { if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v)) return { url: 'https://' + v, title: '' }; return null; } const url = /^www\./i.test(m[1]) ? 'https://' + m[1] : m[1]; const title = v.replace(m[1], '').replace(/[\s\-–—:|]+$/, '').replace(/^[\s\-–—:|]+/, '').trim(); return { url, title }; },
+};
+Object.assign(Actions, {
+  spLinkAdd(d, el) {
+    const input = el.tagName === 'INPUT' ? el : $('input', el.closest('.quickadd')); const p = Space.parseLink(input.value); if (!p) { if (input.value.trim()) toast('That doesn’t look like a link'); return; }
+    const rec = Store.get(d.col, d.id); if (!rec) return; const links = (rec.links || []).concat({ id: uid(), url: p.url, title: p.title }); input.value = ''; Store.patch(d.col, d.id, { links });
+    setTimeout(() => { const n = $('#' + CSS.escape(input.id)); if (n) n.focus(); }, 60);
+  },
+  spLinkMenu(d, el) {
+    const rec = Store.get(d.col, d.id); if (!rec) return; const l = (rec.links || []).find(x => x.id === d.lid); if (!l) return;
+    openMenu(el, [
+      { label: 'Open', icon: 'arrow', act: () => window.open(l.url, '_blank', 'noopener') },
+      { label: 'Rename / edit', icon: 'edit', act: () => formModal({ title: 'Edit link', submitLabel: 'Save', fields: [{ key: 'title', label: 'Name' }, { key: 'url', label: 'Link', type: 'url', required: true }], values: { title: l.title || '', url: l.url }, onSave: v => { const r = Store.get(d.col, d.id); Store.patch(d.col, d.id, { links: (r.links || []).map(x => x.id === l.id ? Object.assign({}, x, { title: v.title.trim(), url: Space.parseLink(v.url) ? Space.parseLink(v.url).url : v.url }) : x) }); } }) },
+      { label: 'Move up', icon: 'up', act: () => { const r = Store.get(d.col, d.id); const a = (r.links || []).slice(); const i = a.findIndex(x => x.id === l.id); if (i > 0) { [a[i - 1], a[i]] = [a[i], a[i - 1]]; Store.patch(d.col, d.id, { links: a }); } } },
+      { label: 'Remove', icon: 'trash', danger: true, act: () => { const r = Store.get(d.col, d.id); const before = r.links || []; Store.patch(d.col, d.id, { links: before.filter(x => x.id !== l.id) }); toast('Link removed', { undo: () => Store.patch(d.col, d.id, { links: before }) }); } },
+    ]);
+  },
+});
+/* small inline editors used in page headers: <input data-sp="col|id|field"> saves on change */
+document.addEventListener('change', e => {
+  const el = e.target.closest && e.target.closest('[data-sp]'); if (!el) return; const [col, id, field] = el.dataset.sp.split('|'); const rec = Store.get(col, id); if (!rec) return;
+  let v = el.type === 'checkbox' ? el.checked : el.value; if (typeof v === 'string' && el.tagName !== 'TEXTAREA' && el.tagName !== 'SELECT') v = v.trim();
+  if (field === (Schemas[col] || {}).titleKey && !v) { el.value = rec[field] || ''; return; }
+  Store.patch(col, id, { [field]: v });
+});
+document.addEventListener('keydown', e => { const el = e.target.closest && e.target.closest('input[data-sp]'); if (el && e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+window.addEventListener('pagehide', () => Space.flushAll());
+document.addEventListener('selectionchange', () => { const sel = window.getSelection(); if (!sel || !sel.anchorNode) return; Object.values(Space.editors).forEach(e => { if (e.host.contains(sel.anchorNode) && e.host.isConnected) e.sel = { an: sel.anchorNode, ao: sel.anchorOffset, fn: sel.focusNode, fo: sel.focusOffset }; }); });
+['pointerdown', 'focusin'].forEach(t => document.addEventListener(t, e => { Object.values(Space.editors).forEach(x => { if (x.host.isConnected) x.focused = x.host.contains(e.target); }); }, true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) Space.flushAll(); });
 /* ===== charts.js ===== */
 /* Life Hub — charts: line, columns (stacked or grouped), donut, calendar heatmap, sparkline, ring.
    Drawn as SVG at the real container width (text stays readable on phones), themed from CSS tokens,
@@ -3469,6 +3792,7 @@ const Supa = {
     try {
       const applied = await this.pull();
       try { if (typeof H75 !== 'undefined') H75.applyRoutine(); } catch (e) { console.warn(e); }
+      try { if (typeof migrateProjectDocs !== 'undefined') migrateProjectDocs(); } catch (e) { console.warn(e); }
       await this.push();
       Sync.status = 'synced'; Sync.detail = ''; this.lastSync = Date.now();
       if (applied) { bump(); if (opts.announce) toast(`Updated ${plural(applied, 'item')} from your other devices`); }
@@ -3758,7 +4082,7 @@ function taskRow(t, opts = {}) {
   return `<div class="item ${done ? 'done' : ''}" draggable="${opts.drag ? 'true' : 'false'}" data-dragid="${t.id}">
     <input type="checkbox" class="cb" aria-label="Complete ${esc(t.title)}" data-act="taskToggle" data-id="${t.baseId || t.id}" data-date="${t.occKey || date}" ${done ? 'checked' : ''}>
     <div class="body"><div class="title" data-act="edit" data-col="tasks" data-id="${t.baseId || t.id}">${t.focusDate === today && !done ? icon('star', 'inl') + ' ' : ''}${esc(t.title)}</div>
-      <div class="meta"><span class="prio ${t.priority}" title="${esc(t.priority)} priority"></span>${opts.hideArea ? '' : areaChip(t.area)}${proj ? `<span class="pill" title="Project">${esc(proj.name)}</span>` : ''}${t.status !== 'Next' && t.status !== 'Done' ? `<span class="pill">${esc(t.status)}</span>` : ''}
+      <div class="meta"><span class="prio ${t.priority}" title="${esc(t.priority)} priority"></span>${opts.hideArea ? '' : areaChip(t.area)}${proj && !opts.hideProject ? `<button type="button" class="pill proj-pill" data-act="projectOpen" data-id="${proj.id}" title="Open project"><i style="background:${Projects.color(proj)}"></i>${esc(proj.name)}</button>` : ''}${!proj && Projects.forTask(t.baseId || t.id) ? `<button type="button" class="pill proj-pill" data-act="projectOpen" data-id="${Projects.forTask(t.baseId || t.id).id}" title="This task has a project">${icon('layers')} Project</button>` : ''}${t.status !== 'Next' && t.status !== 'Done' ? `<span class="pill">${esc(t.status)}</span>` : ''}
       ${t.plannedDate ? `<span class="pill planned ${overduePlan ? 'danger' : ''}">${Recur.active(t) ? icon('refresh') + ' ' : ''}Planned ${esc(D.rel(t.occDate || t.plannedDate))}${t.startTime ? ' · ' + D.fmtTime(t.startTime) : ''}</span>` : ''}
       ${t.dueDate ? `<span class="pill due ${overdueDue ? '' : ''}">Due ${esc(D.rel(t.dueDate))}${overdueDue ? ' (overdue)' : ''}</span>` : ''}
       ${t.effort ? `<span class="faint">${esc(t.effort)}</span>` : ''}${reminderPill(t)}${hasNotes(t) ? `<span class="faint has-notes" title="Has notes">${icon('note')}</span>` : ''}${demoTag(t)}</div></div>
@@ -3770,6 +4094,9 @@ Object.assign(Actions, {
     const input = el.tagName === 'INPUT' ? el : $('input', el.closest('.quickadd')); const title = input.value.trim(); if (!title) return;
     const last = Store.all('tasks').filter(t => t.title === title && Date.now() - t.createdAt < 3000); if (last.length) { input.value = ''; return; }
     const t = { title, area: d.area || 'other', status: d.status || 'Inbox', priority: 'Medium' };
+    if (d.qaPick) { const box = el.closest('.quickadd'); const fsel = box && $('[data-qa-for]', box), wsel = box && $('[data-qa-when]', box);
+      if (fsel) { t.area = fsel.value; applyAreaOrProject(t); if (!t.projectId) delete t.projectId; }
+      const w = wsel ? wsel.value : 'today'; if (w === 'today') { d = Object.assign({}, d, { planned: 'today' }); t.status = 'Next'; } else if (w === 'tomorrow') { d = Object.assign({}, d, { planned: 'tomorrow' }); t.status = 'Next'; } else if (w === 'anytime') t.status = 'Next'; else t.status = 'Inbox'; }
     if (d.planned) t.plannedDate = d.planned === 'today' ? D.today() : d.planned === 'tomorrow' ? D.add(D.today(), 1) : d.planned;
     if (d.project) t.projectId = d.project; if (d.category) t.category = d.category; if (d.kind) t.kind = d.kind;
     if (t.plannedDate && t.status === 'Inbox') t.status = 'Next';
@@ -3792,12 +4119,11 @@ Schemas.tasks = {
   defaults: () => ({ status: 'Inbox', priority: 'Medium', area: 'other' }),
   fields: rec => [
     { key: 'title', label: 'Task', required: true, placeholder: 'What needs doing?' },
-    { key: 'area', label: 'Area', type: 'select', options: AREA_OPTIONS },
+    { key: 'area', label: 'Area or project', type: 'select', options: () => areaOrProjectOptions(rec && rec.projectId), help: 'Pick a life area, or one of your projects' },
     { key: 'plannedDate', label: 'Planned date (optional)', type: 'date', help: 'When you mean to work on it' },
     { key: 'dueDate', label: 'Deadline', type: 'deadline', help: 'Only for a real, hard deadline' },
     { key: 'priority', label: 'Priority', type: 'select', options: ['High', 'Medium', 'Low'] },
     { key: 'status', label: 'Status', type: 'select', options: TASK_STATUS },
-    { key: 'projectId', label: 'Project', type: 'select', blank: '— none —', options: () => Store.all('projects').filter(p => !p.archived).map(p => ({ value: p.id, label: p.name })), more: true },
     { key: 'startTime', label: 'Start time', type: 'time', more: true },
     { key: 'endTime', label: 'End time', type: 'time', more: true },
     { key: 'effort', label: 'Estimated effort', type: 'select', options: EFFORTS, more: true },
@@ -3810,6 +4136,7 @@ Schemas.tasks = {
   doc: true, docLabel: 'Notes', docClear: ['notes'],
   docFrom: r => r.notes && String(r.notes).trim() ? Blocks.fromText(r.notes) : null,
   beforeSave(m, prev) {
+    if (String(m.area || '').startsWith('proj:')) applyAreaOrProject(m); else if (prev && prev.projectId && m.area !== undefined && !String(m.area).startsWith('proj:')) { const wasProj = Store.get('projects', prev.projectId); if (wasProj) m.projectId = ''; }
     const today = D.today();
     if (m.focusToday) m.focusDate = today; else if (prev && prev.focusDate === today) m.focusDate = null; delete m.focusToday;
     Recur.fromForm(m, prev);
@@ -3826,14 +4153,19 @@ Schemas.tasks = {
     ...(t.plannedDate ? [{ label: 'Remove planned date', icon: 'x', act: () => Actions.taskUnplan({ id: t.id }) }] : []),
     { label: 'Move to Waiting', icon: 'clock', act: () => Actions.taskStatus({ id: t.id, status: 'Waiting' }) },
     { label: 'Move to Inbox', icon: 'list', act: () => Actions.taskStatus({ id: t.id, status: 'Inbox' }) },
+    { label: 'Add to a project…', icon: 'layers', act: () => Actions.taskToProject({ id: t.id }) },
+    { label: Projects.forTask(t.id) ? 'Open its project' : 'Turn into a project', icon: 'layers', act: () => Actions.taskMakeProject({ id: t.id }) },
     { hr: true },
   ]; },
 };
-Schemas.tasks.loadValues = r => Object.assign(Recur.toForm(r), { focusToday: r.focusDate === D.today() });
+Schemas.tasks.loadValues = r => Object.assign(Recur.toForm(r), { focusToday: r.focusDate === D.today() }, r.projectId && Store.get('projects', r.projectId) ? { area: 'proj:' + r.projectId } : {});
 
 /* ---------- projects ---------- */
 const PROJECT_STATUS = ['Planned', 'Active', 'Paused', 'Completed'];
 const Projects = {
+  color(p) { return SPACE_COLORS[(p.color != null ? p.color : Math.abs([...String(p.id)].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 7))) % SPACE_COLORS.length]; },
+  forTask(tid) { return Store.all('projects').find(p => !p.archived && p.taskId === tid) || null; },
+  lastTouched(p) { const t = Math.max(p.updatedAt || 0, p.createdAt || 0, ...Tasks.byProject(p.id).map(t => t.updatedAt || 0)); return t || Date.now(); },
   active() { return Store.all('projects').filter(p => !p.archived && p.status === 'Active'); },
   progress(p) { const ts = Tasks.byProject(p.id).filter(t => !t.archived); const done = ts.filter(t => t.status === 'Done').length; return { total: ts.length, done, pct: ts.length ? done / ts.length * 100 : 0 }; },
   nextAction(p) { if (p.nextActionId) { const t = Store.get('tasks', p.nextActionId); if (t && t.status !== 'Done') return t; } return Tasks.byProject(p.id).filter(t => t.status !== 'Done' && !t.archived).sort((a, b) => (a.plannedDate || '9') > (b.plannedDate || '9') ? 1 : -1)[0] || null; },
@@ -3847,6 +4179,7 @@ Schemas.projects = {
     { key: 'outcome', label: 'Desired outcome', type: 'textarea', rows: 2, placeholder: 'What will be true when this is done?' },
     { key: 'status', label: 'Status', type: 'select', options: PROJECT_STATUS },
     { key: 'targetDate', label: 'Target date (optional)', type: 'date' },
+    { key: 'taskId', label: 'Part of a task (optional)', type: 'select', blank: '— none —', options: () => Tasks.open().map(t => ({ value: t.id, label: t.title })) },
     { key: 'nextActionId', label: 'Next action', type: 'select', blank: '— pick from its tasks —', options: () => Tasks.byProject(rec.id).filter(t => t.status !== 'Done').map(t => ({ value: t.id, label: t.title })), more: true },
     { key: 'goalId', label: 'Related goal', type: 'select', blank: '— none —', options: () => Store.all('goals').map(g => ({ value: g.id, label: g.title })), more: true },
     ...(rec.area === 'research' ? [{ key: 'kind', label: 'Research project type', type: 'select', blank: '—', options: ['Experiment series', 'Manuscript', 'Abstract', 'Poster', 'Presentation', 'Thesis chapter', 'Other'], more: true }] : []),
@@ -3855,42 +4188,9 @@ Schemas.projects = {
   ],
   doc: true, docLabel: 'Project notes', docClear: ['notes'],
   docFrom: r => r.notes && String(r.notes).trim() ? Blocks.fromText(r.notes) : null,
-  menu(p) { return [{ label: 'Open project', icon: 'layers', act: () => { UI.set('projectOpen', p.id); App.go('tasks', { tab: 'projects' }); } }]; },
+  menu(p) { return [{ label: 'Open project', icon: 'layers', act: () => Actions.projectOpen({ id: p.id }) }]; },
+  customOpen: (rec, defaults) => { if (rec) Actions.projectOpen({ id: rec.id }); else Actions.projectNew(defaults || {}); return true; },
 };
-function projectCard(p, opts = {}) {
-  const pr = Projects.progress(p); const na = Projects.nextAction(p);
-  return `<div class="card tight stack-s" data-dragid="${p.id}">
-    <div class="row-nw between"><div class="title grow truncate" style="font-weight:600;cursor:pointer" data-act="projectOpen" data-id="${p.id}">${esc(p.name)}</div><span class="pill ${p.status === 'Active' ? 'accent' : ''}">${esc(p.status)}</span>${menuBtn('projects', p.id)}</div>
-    <div class="row small">${opts.hideArea ? '' : areaChip(p.area)}${p.targetDate ? `<span class="pill">Target ${esc(D.rel(p.targetDate))}</span>` : ''}${demoTag(p)}${pr.total ? `<span class="faint num">${pr.done}/${pr.total} tasks</span>` : ''}</div>
-    ${pr.total ? bar(pr.pct) : ''}
-    <div class="small"><span class="muted">Next:</span> ${na ? `<span class="title" data-act="edit" data-col="tasks" data-id="${na.id}" style="font-weight:500">${esc(na.title)}</span>` : `<button class="btn ghost sm" type="button" data-act="new" data-col="tasks" data-project-id="${p.id}" data-area="${esc(p.area)}">${icon('plus')} Add first task</button>`}</div>
-  </div>`;
-}
-Object.assign(Actions, {
-  projectOpen(d) { UI.set('projectOpen', d.id); UI.set('tasks', 'projects'); if (App.route !== 'tasks') App.go('tasks'); else bump(); },
-  projectClose() { UI.set('projectOpen', null); bump(); },
-  projectStatus(d) { Store.patch('projects', d.id, { status: d.status }); },
-  projectNext(d, el) { Store.patch('projects', d.id, { nextActionId: el.value || null }); },
-});
-function projectDetail(p) {
-  const tasks = Tasks.byProject(p.id).filter(t => !t.archived); const open = tasks.filter(t => t.status !== 'Done'), done = tasks.filter(t => t.status === 'Done');
-  const pr = Projects.progress(p); const goal = p.goalId ? Store.get('goals', p.goalId) : null; const note = p.noteId ? Store.get('notes', p.noteId) : null;
-  return `<div class="card stack">
-    <div class="row-nw between"><div class="grow"><div class="eyebrow">Project</div><h2>${esc(p.name)}</h2></div><button class="btn ghost sm" type="button" data-act="edit" data-col="projects" data-id="${p.id}">${icon('edit')} Edit</button><button class="btn icon ghost" type="button" data-act="projectClose" aria-label="Close project">${icon('x')}</button></div>
-    <div class="row small">${areaChip(p.area)}<select class="select sm" style="width:auto" aria-label="Status" data-bind="projects|${p.id}|status">${optList(PROJECT_STATUS, p.status)}</select>${p.targetDate ? `<span class="pill">Target ${esc(D.fmt(p.targetDate))}</span>` : ''}${goal ? `<span class="pill accent">Goal: ${esc(goal.title)}</span>` : ''}${note ? `<button class="btn ghost sm" type="button" data-act="edit" data-col="notes" data-id="${note.id}">${icon('note')} From note: ${esc(note.title)}</button>` : ''}</div>
-    ${p.outcome ? `<p><span class="muted">Outcome:</span> ${esc(p.outcome)}</p>` : ''}
-    ${pr.total ? `<div class="row-nw"><div class="grow">${bar(pr.pct)}</div><span class="small muted num">${pr.done}/${pr.total}</span></div>` : ''}
-    <div class="grid grid-2">
-      <div class="stack-s"><div class="eyebrow">Next action</div><select class="select sm" aria-label="Next action" data-bind="projects|${p.id}|nextActionId"><option value="">— choose —</option>${optList(open.map(t => ({ value: t.id, label: t.title })), p.nextActionId)}</select></div>
-      ${p.purpose || p.definitionOfDone ? `<div class="stack-s small">${p.purpose ? `<div><span class="muted">Why:</span> ${esc(p.purpose)}</div>` : ''}${p.definitionOfDone ? `<div><span class="muted">Done when:</span> ${esc(p.definitionOfDone)}</div>` : ''}</div>` : ''}
-    </div>
-    <div class="quickadd"><input class="input" id="qa_proj_${p.id}" placeholder="Add a task to this project…" data-enter="taskQuickAdd" data-project="${p.id}" data-area="${esc(p.area)}" data-status="Next"><button class="btn primary" type="button" data-act="taskQuickAdd" data-project="${p.id}" data-area="${esc(p.area)}" data-status="Next">${icon('plus')}</button></div>
-    <div class="list">${open.length ? open.map(t => taskRow(t, { hideArea: true })).join('') : emptyState('No open tasks. Add the next concrete step above.')}</div>
-    ${done.length ? `<details><summary class="muted small" style="cursor:pointer">${done.length} completed</summary><div class="list">${done.map(t => taskRow(t, { hideArea: true })).join('')}</div></details>` : ''}
-    <div class="proj-notes"><div class="row-nw between"><div class="eyebrow">Project notes</div><button class="btn ghost sm" type="button" data-act="edit" data-col="projects" data-id="${p.id}">${icon('edit')} ${hasNotes(p) ? 'Open notes' : 'Write notes'}</button></div>${hasNotes(p) ? `<div class="doc-preview" data-act="edit" data-col="projects" data-id="${p.id}">${Blocks.renderStatic(p.doc || Blocks.fromText(p.notes), { font: p.docFont })}</div>` : ''}</div>
-  </div>`;
-}
-
 /* ---------- notes ---------- */
 const NOTE_TYPES = ['Idea', 'Meeting', 'Journal', 'Reference', 'Other'];
 Schemas.notes = {
@@ -3948,35 +4248,74 @@ function taskViewItems(view) {
   }
   return [];
 }
+/* ---------- tasks: one organised list instead of many tabs ---------- */
+function taskMatchesFor(t, f) { if (!f) return true; if (f.startsWith('p:')) return t.projectId === f.slice(2); if (f.startsWith('a:')) return (t.area || 'other') === f.slice(2); return true; }
+function taskBuckets(f) {
+  const today = D.today(), tom = D.add(today, 1), wk = D.add(today, 7); const seen = new Set();
+  const take = (list, d) => list.filter(t => taskMatchesFor(t, f)).filter(t => { const base = t.baseId || t.id; const rec = Recur.active(Store.get('tasks', base) || t); const k = rec ? base + '|' + (t.occDate || d || '') : base; if (seen.has(k)) return false; seen.add(k); return true; });
+  const B = {};
+  B.overdue = take(Tasks.overdue(today));
+  B.today = take(Tasks.todayList(today), today).sort((a, b) => (b.focusDate === today) - (a.focusDate === today) || (a.startTime || '99').localeCompare(b.startTime || '99'));
+  B.tomorrow = take(Tasks.forDate(tom).filter(t => !Tasks.isDoneOn(t, tom)), tom);
+  const week = []; D.range(D.add(today, 2), wk).forEach(d => Tasks.forDate(d).filter(t => !Tasks.isDoneOn(t, d)).forEach(t => week.push(Object.assign({}, t, { occDate: d })))); B.week = take(week).sort((a, b) => a.occDate.localeCompare(b.occDate));
+  const open = Tasks.open().filter(t => !Recur.active(t));
+  B.later = take(open.filter(t => (t.plannedDate && t.plannedDate > wk) || (!t.plannedDate && t.dueDate && t.dueDate > wk))).map(t => Object.assign({}, t, { occDate: t.plannedDate || t.dueDate })).sort((a, b) => a.occDate.localeCompare(b.occDate));
+  B.inbox = take(open.filter(t => t.status === 'Inbox'));
+  B.waiting = take(open.filter(t => t.status === 'Waiting'));
+  B.anytime = take(open.filter(t => !t.plannedDate && !t.dueDate && t.status !== 'Waiting'));
+  return B;
+}
+const TASK_SECTIONS = [
+  { id: 'overdue', label: 'Overdue', icon: 'alert', open: true },
+  { id: 'today', label: 'Today', icon: 'sun', open: true, always: true },
+  { id: 'tomorrow', label: 'Tomorrow', icon: 'calendar', open: true },
+  { id: 'week', label: 'Next 7 days', icon: 'calendar', open: true, dated: true },
+  { id: 'later', label: 'Later', icon: 'calendar', open: false, dated: true },
+  { id: 'inbox', label: 'Inbox — to sort', icon: 'list', open: true },
+  { id: 'anytime', label: 'Anytime (no date)', icon: 'tasks', open: false },
+  { id: 'waiting', label: 'Waiting on others', icon: 'clock', open: false },
+];
+function taskForOptions(v) { const ps = Store.all('projects').filter(p => !p.archived && p.status !== 'Completed').sort((a, b) => (a.name || '').localeCompare(b.name || '')); return `<option value="">Everything</option><optgroup label="Projects">${ps.map(p => `<option value="p:${p.id}" ${v === 'p:' + p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup><optgroup label="Life areas">${AREA_OPTIONS.map(o => `<option value="a:${o.value}" ${v === 'a:' + o.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</optgroup>`; }
 function renderTasksTab() {
-  const view = UI.get('taskView') || 'today'; const items = taskViewItems(view); const today = D.today();
-  const counts = { inbox: taskViewItems('inbox').length, overdue: taskViewItems('overdue').length };
-  const quickAttrs = view === 'today' ? 'data-planned="today" data-status="Next"' : view === 'tomorrow' ? 'data-planned="tomorrow" data-status="Next"' : view === 'waiting' ? 'data-status="Waiting"' : view === 'unscheduled' ? 'data-status="Next"' : '';
+  const mode = UI.get('taskMode') || 'upcoming'; const f = UI.get('taskFor') || ''; const today = D.today();
+  const fp = f.startsWith('p:') ? f.slice(2) : ''; const fa = f.startsWith('a:') ? f.slice(2) : '';
+  const quick = `<div class="quickadd tk-qa"><input class="input" id="qa_tasks" placeholder="Add a task… (Enter)" data-enter="taskQuickAdd" data-qa-pick="1" autocomplete="off">
+    <select class="select sm" data-qa-for aria-label="Area or project">${optList(areaOrProjectOptions(), fp ? 'proj:' + fp : fa || UI.get('qaFor') || 'other')}</select>
+    <select class="select sm" data-qa-when aria-label="When">${optList([{ value: 'today', label: 'Today' }, { value: 'tomorrow', label: 'Tomorrow' }, { value: 'anytime', label: 'No date' }, { value: 'inbox', label: 'Inbox' }], UI.get('qaWhen') || 'today')}</select>
+    <button class="btn primary" type="button" data-act="taskQuickAdd" data-qa-pick="1">${icon('plus')} Add</button><button class="btn icon" type="button" data-act="new" data-col="tasks" aria-label="Full form" title="Full form (dates, deadline, repeat…)">${icon('edit')}</button></div>`;
+  const head = `<div class="tk-bar"><div class="segmented" role="group" aria-label="View">${[['upcoming', 'By day'], ['groups', 'Area & project'], ['done', 'Done']].map(([k, l]) => `<button type="button" data-act="setUi" data-k="taskMode" data-v="${k}" aria-pressed="${mode === k}">${l}</button>`).join('')}</div>
+    ${mode === 'upcoming' ? `<label class="tk-for"><span class="small muted">Show</span><select class="select sm" data-task-for aria-label="Show tasks for">${taskForOptions(f)}</select></label>` : ''}</div>`;
   let body;
-  if (view === 'area') {
-    const groups = {}; items.forEach(t => { (groups[t.area] = groups[t.area] || []).push(t); });
-    body = Object.keys(groups).length ? Object.keys(groups).map(a => `<div class="card tight"><div class="row-nw between mb"><h4>${esc(areaLabel(a) || a)}</h4><span class="faint small num">${groups[a].length}</span></div><div class="list">${groups[a].sort(byKey('plannedDate')).map(t => taskRow(t, { hideArea: true })).join('')}</div></div>`).join('') : emptyState('Nothing open. Enjoy the quiet, or capture the next thing.');
-  } else if (view === 'today') {
-    const focus = items.filter(t => t.focusDate === today), rest = items.filter(t => t.focusDate !== today); const od = taskViewItems('overdue');
-    body = `<div class="card stack">${focus.length ? `<div><div class="eyebrow mb">Today's priorities</div><div class="list">${focus.map(t => taskRow(t)).join('')}</div></div>` : ''}
-      <div><div class="eyebrow mb">Planned or due today</div><div class="list">${rest.length ? rest.map(t => taskRow(t)).join('') : emptyState('Nothing planned for today yet.', `<button class="btn" type="button" data-act="setUi" data-k="taskView" data-v="inbox">Process the inbox</button>`)}</div></div>
-      ${od.length ? `<details ${UI.get('odOpen') ? 'open' : ''}><summary class="muted small" style="cursor:pointer">${od.length} overdue</summary><div class="list">${od.map(t => taskRow(t)).join('')}</div></details>` : ''}</div>`;
+  if (mode === 'groups') {
+    const open = Tasks.open().filter(t => !Recur.active(t) || t.plannedDate);
+    const projs = Store.all('projects').filter(p => !p.archived && p.status === 'Active').sort((a, b) => Tasks.byProject(b.id).filter(t => t.status !== 'Done').length - Tasks.byProject(a.id).filter(t => t.status !== 'Done').length);
+    const byArea = {}; open.filter(t => !t.projectId || !Store.get('projects', t.projectId)).forEach(t => { (byArea[t.area || 'other'] = byArea[t.area || 'other'] || []).push(t); });
+    const card = (kind, id, title, color, list, extra) => { const sorted = list.slice().sort((a, b) => (a.plannedDate || a.dueDate || '9999').localeCompare(b.plannedDate || b.dueDate || '9999')); const shown = UI.get('tkAll_' + id) ? sorted : sorted.slice(0, 6);
+      return `<div class="card tk-group" style="--pc:${color}"><div class="tk-gh">${title}<span class="faint small num">${list.length || ''}</span></div>
+        <div class="list">${shown.map(t => taskRow(t, { hideArea: kind === 'a', hideProject: kind === 'p', date: t.plannedDate || t.dueDate })).join('') || '<p class="small muted">Nothing open.</p>'}</div>${sorted.length > 6 ? `<button class="btn ghost sm" type="button" data-act="setUi" data-k="tkAll_${id}" data-v="${UI.get('tkAll_' + id) ? '' : '1'}">${UI.get('tkAll_' + id) ? 'Show less' : `Show all ${sorted.length}`}</button>` : ''}
+        <div class="quickadd sm"><input class="input sm" id="qa_g_${id}" placeholder="+ Add" data-enter="taskQuickAdd" ${extra} data-status="Next" autocomplete="off"></div></div>`; };
+    body = `<div class="tk-groups">${projs.map(p => card('p', p.id, `<button type="button" class="tk-gt" data-act="projectOpen" data-id="${p.id}"><span class="pj-dot" style="--pc:${Projects.color(p)}"></span>${esc(p.name)}</button>`, Projects.color(p), open.filter(t => t.projectId === p.id), `data-project="${p.id}" data-area="${esc(p.area || 'other')}"`)).join('')}
+      ${Object.keys(byArea).sort((a, b) => byArea[b].length - byArea[a].length).map(a => card('a', a, `<span class="tk-gt">${areaChip(a)}</span>`, `var(--t-${a})`, byArea[a], `data-area="${esc(a)}"`)).join('')}</div>
+      ${!projs.length && !Object.keys(byArea).length ? emptyState('Nothing open. Enjoy it.') : ''}`;
+  } else if (mode === 'done') {
+    const done = taskViewItems('completed'); const arch = taskViewItems('archived');
+    body = `<div class="card"><div class="list">${done.length ? done.slice(0, UI.get('tkDoneAll') ? 500 : 40).map(t => taskRow(t, { date: t.completedAt ? TT_dateOf(t.completedAt) : '' })).join('') : emptyState('Nothing completed yet.')}</div>${done.length > 40 && !UI.get('tkDoneAll') ? `<button class="btn ghost sm" type="button" data-act="setUi" data-k="tkDoneAll" data-v="1">Show all ${done.length}</button>` : ''}</div>
+      ${arch.length ? `<details class="card" data-ukey="tk_arch" ${openAttr('tk_arch', false)}><summary class="small muted" style="cursor:pointer">Archived (${arch.length})</summary><div class="list">${arch.map(t => taskRow(t)).join('')}</div></details>` : ''}`;
   } else {
-    body = `<div class="card"><div class="list">${items.length ? items.map(t => taskRow(t, { date: t.occDate })).join('') : emptyState({ inbox: 'Inbox is empty. Captured tasks land here until you give them a date or status.', overdue: 'Nothing overdue.', deadlines: 'No upcoming deadlines. Add a due date to tasks that have a real one.', completed: 'No completed tasks yet.', waiting: 'Nothing waiting on someone else.', unscheduled: 'Everything has a date. Undated tasks appear here so they stay visible.', archived: 'Nothing archived.', tomorrow: 'Nothing planned for tomorrow.', week: 'Nothing planned this week yet.' }[view] || 'Nothing here.')}</div></div>`;
+    const B = taskBuckets(f); const total = TASK_SECTIONS.reduce((n, sct) => n + B[sct.id].length, 0);
+    body = `<div class="tk-secs">${TASK_SECTIONS.map(sct => { const list = B[sct.id]; if (!list.length && !sct.always) return ''; const focus = sct.id === 'today' ? list.filter(t => t.focusDate === today).length : 0;
+      return `<details class="card tk-sec tk-${sct.id}" data-ukey="tk_${sct.id}" ${openAttr('tk_' + sct.id, sct.open)}><summary><span class="tk-h">${icon(sct.icon)} ${sct.label}${sct.id === 'today' ? ` <span class="tiny muted">${esc(D.fmt(today, 'short'))}</span>` : ''}</span><span class="tk-n num">${list.length || ''}</span></summary>
+        <div class="list">${list.length ? list.map(t => taskRow(t, sct.dated ? { date: t.occDate } : {})).join('') : `<p class="small muted tk-empty">${f ? 'Nothing for today here.' : 'Nothing planned for today. Add one above, or pull something in from below.'}</p>`}</div>
+        ${focus ? '' : ''}</details>`; }).join('')}</div>
+      ${total ? '' : emptyState(f ? 'No open tasks for this.' : 'All clear — nothing to do. 🎉')}`;
   }
-  return `<div class="stack">
-    <div class="chips">${TASK_VIEWS.map(v => `<button class="chipbtn" type="button" aria-pressed="${v.id === view}" data-act="setUi" data-k="taskView" data-v="${v.id}">${esc(v.label)}${counts[v.id] ? `<span class="n">${counts[v.id]}</span>` : ''}</button>`).join('')}</div>
-    <div class="quickadd"><input class="input" id="qa_tasks" placeholder="${view === 'today' ? 'Add a task for today…' : 'Add a task… (press Enter)'}" data-enter="taskQuickAdd" ${quickAttrs}><button class="btn primary" type="button" data-act="taskQuickAdd" ${quickAttrs}>${icon('plus')} Add</button><button class="btn" type="button" data-act="new" data-col="tasks" ${view === 'today' ? `data-planned-date="${today}"` : ''}>${icon('edit')} Full form</button></div>
-    ${body}</div>`;
+  return `<div class="stack">${quick}${head}${body}</div>`;
 }
-function renderProjectsTab() {
-  const openId = UI.get('projectOpen'); const p = openId ? Store.get('projects', openId) : null;
-  const status = UI.get('projStatus') || 'Active';
-  const list = Store.all('projects').filter(x => !x.archived && (status === 'All' || x.status === status)).sort(byKey('name'));
-  return `<div class="stack">${p ? projectDetail(p) : ''}
-    <div class="row between"><div class="chips">${['Active', 'Planned', 'Paused', 'Completed', 'All'].map(s => `<button class="chipbtn" type="button" aria-pressed="${s === status}" data-act="setUi" data-k="projStatus" data-v="${s}">${s}</button>`).join('')}</div><button class="btn primary" type="button" data-act="new" data-col="projects">${icon('plus')} New project</button></div>
-    ${list.length ? `<div class="grid grid-3">${list.map(x => projectCard(x)).join('')}</div>` : emptyState('No projects here. Use a project for anything that needs several steps.', `<button class="btn primary" type="button" data-act="new" data-col="projects">Create a project</button>`)}</div>`;
-}
+function TT_dateOf(ms) { const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+document.addEventListener('change', e => {
+  const s = e.target.closest && e.target.closest('[data-task-for]'); if (s) { UI.set('taskFor', s.value); bump(); return; }
+  const q = e.target.closest && e.target.closest('[data-qa-for],[data-qa-when]'); if (q) UI.set(q.hasAttribute('data-qa-for') ? 'qaFor' : 'qaWhen', q.value);
+});
 function renderNotesTab() {
   const type = UI.get('noteType') || 'All';
   const list = Store.all('notes').filter(n => !n.archived && (type === 'All' || n.type === type)).sort(byKey('date', -1));
@@ -3984,16 +4323,16 @@ function renderNotesTab() {
     ${list.length ? `<div class="grid grid-3">${list.map(noteCard).join('')}</div>` : emptyState('No notes yet. Ideas, meeting notes, journal entries and references all live here.', `<button class="btn primary" type="button" data-act="new" data-col="notes">Write a note</button>`)}</div>`;
 }
 registerPage({
-  id: 'tasks', title: 'Tasks & Projects', icon: 'tasks',
+  id: 'tasks', title: 'Tasks', icon: 'tasks',
   render(params) {
     if (params && params.tab) { UI.set('tasks', params.tab); App.params = {}; }
-    const tab = UI.get('tasks') || 'tasks';
-    return `<div class="page-head"><div><h1>Tasks, projects & notes</h1><p>One shared system. Everything in other sections shows the same records.</p></div><button class="btn sm" type="button" data-act="nudgeOpen" title="To-do reminders">${icon('bell')} ${Nudge.cfg().on ? esc(fmtNudgeTimes()) : 'Reminders off'}</button></div>
-      ${tabsHtml('tasks', [{ id: 'tasks', label: 'Tasks', count: Tasks.open().length }, { id: 'projects', label: 'Projects', count: Projects.active().length }, { id: 'notes', label: 'Notes & ideas', count: Store.all('notes').filter(n => !n.archived).length }], tab)}
-      ${tab === 'projects' ? renderProjectsTab() : tab === 'notes' ? renderNotesTab() : renderTasksTab()}`;
+    if (params && params.tab === 'projects') { App.go('projects'); return ''; }
+    const tab = UI.get('tasks') === 'notes' ? 'notes' : 'tasks';
+    return `<div class="page-head"><div><h1>Tasks & notes</h1><p>Everything you need to do, in one place. Projects have their own pages.</p></div><button class="btn sm" type="button" data-act="nudgeOpen" title="To-do reminders">${icon('bell')} ${Nudge.cfg().on ? esc(fmtNudgeTimes()) : 'Reminders off'}</button></div>
+      ${tabsHtml('tasks', [{ id: 'tasks', label: 'Tasks', count: Tasks.open().length }, { id: 'notes', label: 'Notes & ideas', count: Store.all('notes').filter(n => !n.archived).length }], tab)}
+      ${tab === 'notes' ? renderNotesTab() : renderTasksTab()}`;
   },
 });
-registerPage({ id: 'projects', title: 'Projects', icon: 'layers', render() { UI.set('tasks', 'projects'); return Pages.tasks.render({}); } });
 registerPage({ id: 'notes', title: 'Notes & Ideas', icon: 'note', render() { UI.set('tasks', 'notes'); return Pages.tasks.render({}); } });
 
 QuickCapture.register({ label: 'Task', icon: 'tasks', desc: 'Lands in Inbox', act: () => openRecord('tasks', null, {}, { crumb: 'Quick task', submitLabel: 'Add to inbox' }) });
@@ -4002,6 +4341,138 @@ registerSearch(q => Tasks.all().filter(t => matchText(q, t.title, docText(t, 'no
 registerSearch(q => Store.all('projects').filter(p => matchText(q, p.name, p.outcome, docText(p, 'notes'))).map(p => ({ kind: 'Project', title: p.name, sub: p.status, open: () => Actions.projectOpen({ id: p.id }) })));
 registerSearch(q => Store.all('notes').filter(n => matchText(q, n.title, docText(n, 'content'), (n.tags || []).join(' '))).map(n => ({ kind: 'Note', title: n.title, sub: n.type, open: () => openRecord('notes', n.id) })));
 
+/* ===== projects.js ===== */
+/* Projects: each project gets its own page — tasks, links and a free-form notes canvas —
+   sits in the sidebar next to the life areas, and shows up on Home so it isn't forgotten. */
+'use strict';
+
+const PJ_FILTERS = ['Active', 'Planned', 'Paused', 'Completed', 'All'];
+function pjAgo(ms) { if (!ms) return ''; const d = Math.floor((Date.now() - ms) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 7 ? `${d} days ago` : d < 30 ? `${Math.floor(d / 7)} week${d < 14 ? '' : 's'} ago` : `${Math.floor(d / 30)} month${d < 60 ? '' : 's'} ago`; }
+function pjStale(p) { return p.status === 'Active' && Date.now() - Projects.lastTouched(p) > 7 * 864e5; }
+
+function projectCard(p, opts = {}) {
+  const pr = Projects.progress(p); const na = Projects.nextAction(p); const task = p.taskId ? Store.get('tasks', p.taskId) : null; const links = (p.links || []).length;
+  return `<div class="card pj-card" style="--pc:${Projects.color(p)}" data-act="projectOpen" data-id="${p.id}" role="link" tabindex="0">
+    <div class="pj-ct"><span class="pj-dot"></span><b class="grow truncate">${esc(p.name)}</b>${p.status !== 'Active' ? `<span class="pill">${esc(p.status)}</span>` : ''}${menuBtn('projects', p.id)}</div>
+    <div class="row small pj-meta">${opts.hideArea ? '' : areaChip(p.area)}${task ? `<span class="pill">${icon('tasks')} ${esc(task.title)}</span>` : ''}${p.targetDate ? `<span class="pill">${icon('flag')} ${esc(D.rel(p.targetDate))}</span>` : ''}${demoTag(p)}</div>
+    ${pr.total ? `<div class="row-nw pj-pr"><div class="grow">${bar(pr.pct)}</div><span class="tiny muted num">${pr.done}/${pr.total}</span></div>` : ''}
+    <div class="pj-next">${na ? `<input type="checkbox" class="cb" aria-label="Complete ${esc(na.title)}" data-act="taskToggle" data-id="${na.id}"><span class="truncate"><span class="muted">Next:</span> ${esc(na.title)}</span>` : `<span class="muted small">${pr.total ? 'All tasks done 🎉' : 'No tasks yet'}</span>`}</div>
+    <div class="pj-foot tiny ${pjStale(p) ? 'warn-text' : 'faint'}">${pjStale(p) ? `${icon('clock')} Untouched for ${pjAgo(Projects.lastTouched(p)).replace(' ago', '')}` : `Updated ${pjAgo(Projects.lastTouched(p))}`}${links ? ` · ${plural(links, 'link')}` : ''}${Store.all('notes').filter(n => n.projectId === p.id && !n.archived).length ? ` · ${plural(Store.all('notes').filter(n => n.projectId === p.id && !n.archived).length, 'note')}` : ''}</div>
+  </div>`;
+}
+
+function projectPage(p) {
+  const tasks = Tasks.byProject(p.id).filter(t => !t.archived); const open = tasks.filter(t => t.status !== 'Done'), done = tasks.filter(t => t.status === 'Done');
+  const pr = Projects.progress(p); const task = p.taskId ? Store.get('tasks', p.taskId) : null;
+  const goals = Store.all('goals').filter(g => !g.archived && (g.status === 'Active' || g.id === p.goalId));
+  const taskOpts = Tasks.open().filter(t => t.projectId !== p.id || t.id === p.taskId).map(t => ({ value: t.id, label: t.title })); if (task && !taskOpts.find(o => o.value === task.id)) taskOpts.unshift({ value: task.id, label: task.title });
+  const others = Tasks.open().filter(t => t.projectId !== p.id && t.id !== p.taskId && !Recur.active(t));
+  return `<div class="pj-page" style="--pc:${Projects.color(p)}">
+    <div class="pj-top"><button class="btn ghost sm" type="button" data-act="projectBack">${icon('chevronl')} Projects</button><span class="grow"></span><button class="btn ghost sm" type="button" data-act="projectDetails" data-id="${p.id}">${icon('list')} All details</button>${menuBtn('projects', p.id)}</div>
+    <div class="pj-head"><button type="button" class="pj-dot big" data-act="projectColor" data-id="${p.id}" aria-label="Change colour" title="Change colour"></button><input class="pj-name" data-sp="projects|${p.id}|name" value="${esc(p.name)}" aria-label="Project name" autocomplete="off"></div>
+    <div class="pj-chips">
+      <label class="pj-chip ${p.status === 'Active' ? 'on' : ''}"><span>Status</span><select class="select sm" data-sp="projects|${p.id}|status">${optList(PROJECT_STATUS, p.status)}</select></label>
+      <label class="pj-chip"><span>Life area</span><select class="select sm" data-sp="projects|${p.id}|area">${optList(AREA_OPTIONS, p.area || 'other')}</select></label>
+      <label class="pj-chip wide"><span>Part of task</span><select class="select sm" data-sp="projects|${p.id}|taskId"><option value="">— none —</option>${optList(taskOpts, p.taskId || '')}</select>${task ? `<button type="button" class="btn icon ghost sm" data-act="edit" data-col="tasks" data-id="${task.id}" aria-label="Open that task" title="Open that task">${icon('arrow')}</button>` : ''}</label>
+      <label class="pj-chip"><span>Target</span><input class="input sm" type="date" data-sp="projects|${p.id}|targetDate" value="${esc(p.targetDate || '')}"></label>
+      ${goals.length ? `<label class="pj-chip wide"><span>Goal</span><select class="select sm" data-sp="projects|${p.id}|goalId"><option value="">— none —</option>${optList(goals.map(g => ({ value: g.id, label: g.title })), p.goalId || '')}</select></label>` : ''}
+    </div>
+    <input class="pj-outcome" data-sp="projects|${p.id}|outcome" value="${esc(p.outcome || '')}" placeholder="What does “done” look like? (optional)" aria-label="Desired outcome" autocomplete="off">
+    <div class="pj-prog">${pr.total ? `<div class="grow">${bar(pr.pct)}</div><span class="small muted num">${pr.done} of ${pr.total} tasks</span>` : '<span class="small muted">No tasks yet — add the first step.</span>'}<span class="small faint">· updated ${pjAgo(Projects.lastTouched(p))}</span></div>
+    <div class="pj-grid">
+      <div class="pj-main">${projectNotes(p)}</div>
+      <div class="pj-side">
+        <div class="card stack-s"><div class="row-nw between"><h3>${icon('tasks')} Tasks</h3><span class="faint small num">${open.length ? `${open.length} open` : ''}</span></div>
+          <div class="quickadd sm"><input class="input sm" id="qa_proj_${p.id}" placeholder="Add a task… (Enter)" data-enter="taskQuickAdd" data-project="${p.id}" data-area="${esc(p.area || 'other')}" data-status="Next" autocomplete="off"><button class="btn sm primary" type="button" data-act="taskQuickAdd" data-project="${p.id}" data-area="${esc(p.area || 'other')}" data-status="Next" aria-label="Add task">${icon('plus')}</button></div>
+          <div class="list pj-tasks">${open.length ? open.map(t => taskRow(t, { hideArea: true, hideProject: true })).join('') : '<p class="small muted">Nothing open here.</p>'}</div>
+          ${others.length ? `<select class="select sm pj-attach" data-pj-attach="${p.id}" aria-label="Add an existing task"><option value="">+ Add an existing task…</option>${optList(others.slice(0, 80).map(t => ({ value: t.id, label: t.title })), '')}</select>` : ''}
+          ${done.length ? `<details ${UI.get('pjDone') ? 'open' : ''}><summary class="muted small" style="cursor:pointer">${done.length} completed</summary><div class="list">${done.map(t => taskRow(t, { hideArea: true, hideProject: true })).join('')}</div></details>` : ''}</div>
+        ${Space.linksHtml('projects', p)}
+      </div>
+    </div></div>`;
+}
+
+function pjNoteCard(n) {
+  const text = docText(n, 'content').replace(/\s+/g, ' ').trim(); const imgs = docImages(n);
+  return `<div class="pn-card" data-act="pjNote" data-id="${n.id}" role="button" tabindex="0">
+    <div class="pn-t"><b class="truncate">${esc(n.title || 'Untitled')}</b>${menuBtn('notes', n.id)}</div>
+    ${imgs.length ? `<div class="pn-img" style="background-image:url('${esc(imgs[0].dataUrl)}')"></div>` : ''}
+    <p class="pn-p">${text ? esc(text.slice(0, 220)) : '<span class="faint">Empty — tap to write</span>'}</p>
+    <div class="pn-f tiny faint">${esc(n.type && n.type !== 'Idea' ? n.type + ' · ' : '')}${pjAgo(n.updatedAt || n.createdAt)}${text ? ` · ${plural(Blocks.wordCount(n.doc || Blocks.fromText(text)), 'word')}` : ''}</div></div>`;
+}
+function ownerNotes(col, rec, opts = {}) {
+  const key = col === 'hobbies' ? 'hobbyId' : 'projectId';
+  const notes = Store.all('notes').filter(n => n[key] === rec.id && !n.archived).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.updatedAt || 0) - (a.updatedAt || 0));
+  const btn = `data-act="pjNoteNew" data-col="${col}" data-id="${rec.id}"`;
+  return `<div class="card pj-notes"><div class="row-nw between"><h3>${icon('note')} Notes <span class="faint small num">${notes.length || ''}</span></h3><button class="btn sm primary" type="button" ${btn}>${icon('plus')} New note</button></div>
+    ${notes.length ? `<div class="pn-grid">${notes.map(pjNoteCard).join('')}<button type="button" class="pn-card pn-add" ${btn}>${icon('plus')}<span>New note</span></button></div>` : `<button type="button" class="pn-empty" ${btn}>${icon('note')}<b>Start your first note</b><span>${esc(opts.empty || 'Plans, meeting notes, drafts, research — make as many as you like. Each opens in its own editor, and the ⤢ button makes it full screen.')}</span></button>`}</div>`;
+}
+function projectNotes(p) { return ownerNotes('projects', p); }
+function projectsOverview() {
+  const f = UI.get('pjFilter') || 'Active'; const all = Store.all('projects').filter(x => !x.archived);
+  const list = all.filter(x => f === 'All' || x.status === f).sort((a, b) => (a.status === b.status ? 0 : PJ_FILTERS.indexOf(a.status) - PJ_FILTERS.indexOf(b.status)) || Projects.lastTouched(b) - Projects.lastTouched(a));
+  const count = s => all.filter(x => s === 'All' || x.status === s).length;
+  return `<div class="page-head"><div><h1>Projects</h1><p>Anything with more than one step. Each project has its own page for tasks, links and notes.</p></div><button class="btn primary" type="button" data-act="projectNew">${icon('plus')} New project</button></div>
+    <div class="chips mb">${PJ_FILTERS.map(s => `<button class="chipbtn" type="button" aria-pressed="${s === f}" data-act="setUi" data-k="pjFilter" data-v="${s}">${s}${count(s) ? `<span class="n">${count(s)}</span>` : ''}</button>`).join('')}</div>
+    ${list.length ? `<div class="pj-cards">${list.map(x => projectCard(x)).join('')}</div>` : emptyState(f === 'Active' ? 'No active projects. Start one for anything that takes several steps.' : 'Nothing here.', `<button class="btn primary" type="button" data-act="projectNew">${icon('plus')} New project</button>`)}`;
+}
+
+/* Home: keep projects in view, stalest first so nothing quietly dies */
+function homeProjects() {
+  if (hiddenModule('projects')) return ''; const act = Projects.active(); if (!act.length) return '';
+  const list = act.slice().sort((a, b) => Projects.lastTouched(a) - Projects.lastTouched(b)).slice(0, 4);
+  return `<section class="card hcard"><div class="hc-head"><h2>${icon('layers')} Projects</h2><button class="btn ghost sm" type="button" data-act="nav" data-page="projects">All ${act.length > 4 ? `(${act.length})` : ''} ${icon('chevron')}</button></div>
+    <div class="hp-list">${list.map(p => { const pr = Projects.progress(p); const na = Projects.nextAction(p); const stale = pjStale(p); return `<div class="hp-row" style="--pc:${Projects.color(p)}"><button type="button" class="hp-main" data-act="projectOpen" data-id="${p.id}"><span class="pj-dot"></span><span class="hp-t"><b class="truncate">${esc(p.name)}</b><small class="truncate ${stale ? 'warn-text' : 'muted'}">${stale ? `Still here — untouched for ${pjAgo(Projects.lastTouched(p)).replace(' ago', '')}` : na ? `Next: ${esc(na.title)}` : pr.total ? 'All tasks done' : 'Add a first task'}</small></span></button>${pr.total ? `<span class="hp-ring" title="${pr.done} of ${pr.total} tasks">${Charts.ring(pr.pct / 100, { size: 30, inner: '', label: `${pr.done} of ${pr.total}` })}</span>` : ''}${na ? `<input type="checkbox" class="cb" data-act="taskToggle" data-id="${na.id}" aria-label="Complete ${esc(na.title)}" title="Tick off: ${esc(na.title)}">` : ''}</div>`; }).join('')}</div></section>`;
+}
+
+Object.assign(Actions, {
+  pjNote(d) { const n = Store.get('notes', d.id); if (!n) return; const o = (n.projectId && Store.get('projects', n.projectId)) || (n.hobbyId && Store.get('hobbies', n.hobbyId)); RecordView.open('notes', d.id, {}, { crumb: o ? o.name : 'Note' }); },
+  pjNoteNew(d) { const col = d.col || 'projects'; const o = Store.get(col, d.id); if (!o) return; const n = Store.put('notes', Object.assign({ title: 'Untitled note', type: 'Idea', area: col === 'hobbies' ? 'hobbies' : (o.area || 'other'), date: D.today() }, col === 'hobbies' ? { hobbyId: o.id } : { projectId: o.id })); RecordView.open('notes', n.id, {}, { crumb: o.name }); setTimeout(() => { const t = $('.rv-title'); if (t) { t.focus(); t.select(); } }, 80); },
+  projectOpen(d) { const p = Store.get('projects', d.id); if (!p) return; UI.set('projectOpen', d.id); if (App.route !== 'projects') App.go('projects'); else { bump(); window.scrollTo({ top: 0 }); } },
+  projectBack() { UI.set('projectOpen', null); bump(); window.scrollTo({ top: 0 }); },
+  projectDetails(d) { RecordView.open('projects', d.id); },
+  projectColor(d, el) { const p = Store.get('projects', d.id); openMenu(el, SPACE_COLORS.map((c, i) => ({ label: ['Sage', 'Ember', 'Sky', 'Plum', 'Mustard', 'Iris', 'Teal', 'Clay'][i], icon: 'circle', act: () => Store.patch('projects', d.id, { color: i }) }))); setTimeout(() => $$('.menu button').forEach((b, i) => { const s = b.querySelector('svg'); if (s) { s.style.color = SPACE_COLORS[i]; s.style.fill = SPACE_COLORS[i]; } }), 0); },
+  projectNew(d = {}) {
+    const taskOpts = Tasks.open().map(t => ({ value: t.id, label: t.title }));
+    formModal({ title: 'New project', submitLabel: 'Create & open', fields: [
+      { key: 'name', label: 'Project name', required: true, placeholder: 'e.g. Thesis chapter 2, Japan trip, Photo zine' },
+      { key: 'area', label: 'Life area', type: 'select', options: AREA_OPTIONS },
+      { key: 'taskId', label: 'Part of a task (optional)', type: 'select', blank: '— none —', options: taskOpts, help: 'Link it to a bigger task it helps you finish' },
+      { key: 'targetDate', label: 'Target date (optional)', type: 'date' },
+    ], values: { name: d.name || '', area: d.area || 'other', taskId: d.taskId || '', targetDate: '' },
+    onSave(v) {
+      const t = v.taskId ? Store.get('tasks', v.taskId) : null; const area = v.area === 'other' && t ? t.area : v.area;
+      const p = Store.put('projects', Object.assign({ status: 'Active', outcome: '', links: [] }, d.hobbyId ? { hobbyId: d.hobbyId } : {}, { name: v.name.trim(), area, taskId: v.taskId || '', targetDate: v.targetDate || '' }));
+      setTimeout(() => Actions.projectOpen({ id: p.id }), 30);
+    } });
+  },
+  taskMakeProject(d) {
+    const ex = Projects.forTask(d.id); if (ex) { Actions.projectOpen({ id: ex.id }); return; } const t = Store.get('tasks', d.id); if (!t) return;
+    const p = Store.put('projects', { name: t.title, area: t.area || 'other', status: 'Active', taskId: t.id, targetDate: t.dueDate || '', links: [] });
+    toast('Project created from this task'); Actions.projectOpen({ id: p.id });
+  },
+  taskToProject(d) {
+    const t = Store.get('tasks', d.id); const ps = Store.all('projects').filter(p => !p.archived && p.status !== 'Completed'); if (!ps.length) { toast('No projects yet — make one first'); return; }
+    formModal({ title: 'Add to a project', submitLabel: 'Add', fields: [{ key: 'projectId', label: 'Project', type: 'select', blank: '— none —', options: ps.map(p => ({ value: p.id, label: p.name })) }], values: { projectId: t.projectId || '' }, onSave: v => { Store.patch('tasks', d.id, { projectId: v.projectId || '' }); const p = v.projectId && Store.get('projects', v.projectId); toast(p ? `Added to ${p.name}` : 'Removed from project'); } });
+  },
+});
+document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('[data-pj-attach]'); if (!s || !s.value) return; const t = Store.get('tasks', s.value); Store.patch('tasks', s.value, { projectId: s.dataset.pjAttach, status: t && t.status === 'Inbox' ? 'Next' : t.status }); toast('Task added to this project'); });
+document.addEventListener('toggle', e => { if (e.target.closest && e.target.closest('.pj-side details')) UI.set('pjDone', e.target.open); }, true);
+document.addEventListener('keydown', e => { const nc = e.target.closest && e.target.closest('.pn-card[data-act="pjNote"]'); if (nc && e.target === nc && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); Actions.pjNote({ id: nc.dataset.id }); return; } const c = e.target.closest && e.target.closest('.pj-card[data-act]'); if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); Actions.projectOpen({ id: c.dataset.id }); } });
+
+registerPage({
+  id: 'projects', title: 'Projects', icon: 'layers',
+  render() { const id = UI.get('projectOpen'); const p = id ? Store.get('projects', id) : null; if (id && (!p || p.archived)) UI.set('projectOpen', null); return p && !p.archived ? projectPage(p) : projectsOverview(); },
+  mount(root) { Space.mountDocs(root); },
+});
+QuickCapture.register({ label: 'Project', icon: 'layers', desc: 'Its own page', act: () => Actions.projectNew() });
+
+/* the old single notes canvas on a project becomes its first note (same id on every device) */
+function migrateProjectDocs() {
+  // hobbies: old notes canvas / "ideas" text -> first note
+  Store.all('hobbies').forEach(h => { if (Store.get('notes', 'hn-' + h.id)) return; const doc = h.doc && Blocks.hasContent(Blocks.normalize(h.doc)) ? h.doc : (h.ideas && h.ideas.trim() ? Blocks.fromText(h.ideas) : null); if (!doc) return; Store.put('notes', { id: 'hn-' + h.id, title: 'Ideas & resources', type: 'Idea', area: 'hobbies', hobbyId: h.id, date: D.today(), doc }); Store.patch('hobbies', h.id, { doc: null, ideas: '' }); });
+  Store.all('projects').forEach(p => { if (!p.doc || !Blocks.hasContent(Blocks.normalize(p.doc)) || Store.get('notes', 'pn-' + p.id)) return; Store.put('notes', { id: 'pn-' + p.id, title: 'Project notes', type: 'Idea', area: p.area || 'other', projectId: p.id, date: D.today(), doc: p.doc }); Store.patch('projects', p.id, { doc: null }); });
+}
 /* ===== calendar.js ===== */
 /* Calendar: events, task occurrences, deadlines; day/week/month/agenda; reminders */
 'use strict';
@@ -5381,21 +5852,19 @@ Schemas.hobbies = {
     { key: 'status', label: 'Status', type: 'select', options: HOBBY_STATUS },
     { key: 'why', label: 'Why I enjoy it', type: 'textarea', rows: 2 },
     { key: 'intention', label: 'Intention or goal (optional)', placeholder: 'e.g. one outing a month' },
-    { key: 'tracking', label: 'How to track it', type: 'select', options: TRACK_STYLES, more: true },
-    { key: 'countLabel', label: 'What to count (if counting)', placeholder: 'e.g. Books finished', more: true },
-    { key: 'ideas', label: 'Ideas & resources', type: 'textarea', rows: 3, more: true, placeholder: 'Places to shoot, books to read, drills, links…' },
     { key: 'coverUrl', label: 'Cover image URL (optional)', type: 'url', more: true, help: 'Or upload a photo from the hobby page' },
   ],
   menu(h) { return [{ label: 'Open hobby', icon: 'eye', act: () => Actions.hobbyOpen({ id: h.id }) }, { label: 'Upload cover photo', icon: 'image', act: () => Actions.hobbyCover({ id: h.id }) }]; },
+  customOpen: (rec, defaults) => { if (rec) Actions.hobbyOpen({ id: rec.id }); else Actions.hobbyNew(defaults || {}); return true; },
 };
 Schemas.hobbyLogs = {
   label: 'Log entry', titleKey: 'note',
   defaults: () => ({ date: D.today() }),
   fields: rec => { const h = Store.get('hobbies', rec.hobbyId) || {}; return [
     { key: 'date', label: 'Date', type: 'date', required: true },
-    ...(h.tracking === 'count' ? [{ key: 'count', label: h.countLabel || 'Count', type: 'number', step: 1, min: 0 }] : []),
-    ...(h.tracking === 'sessions' ? [{ key: 'minutes', label: 'Minutes (optional)', type: 'number', step: 5, min: 0 }] : []),
-    { key: 'note', label: 'Note', type: 'textarea', rows: 3, placeholder: h.tracking === 'count' ? 'What was it?' : 'How did it go?' },
+    { key: 'note', label: 'What did you do?', type: 'textarea', rows: 3, placeholder: 'Shot the river at sunset, read 40 pages, wrote a poem…' },
+    { key: 'minutes', label: 'Minutes (optional)', type: 'number', step: 5, min: 0 },
+    { key: 'count', label: h.countLabel || 'Amount (optional)', type: 'number', step: 1, min: 0, help: 'Photos taken, pages read, poems written — anything you like counting' },
   ]; },
 };
 Schemas.explore = { label: 'Idea to try', titleKey: 'title', fields: () => [{ key: 'title', label: 'Something new to try', required: true }, { key: 'note', label: 'Why it appeals', more: true }] };
@@ -5403,43 +5872,123 @@ Schemas.media = { label: 'Item', titleKey: 'caption', fields: () => [{ key: 'cap
 
 function hobbyCover(h) { if (h.coverUrl) return h.coverUrl; const m = h.coverId ? Store.get('media', h.coverId) : null; return m ? m.dataUrl : ''; }
 Object.assign(Actions, {
-  hobbyOpen(d) { UI.set('hobbyOpen', d.id); if (App.route !== 'hobbies') App.go('hobbies'); else bump(); },
-  hobbyClose() { UI.set('hobbyOpen', null); bump(); },
+  hobbyOpen(d) { UI.set('hobbyOpen', d.id); UI.set('hbAll', null); if (App.route !== 'hobbies') App.go('hobbies'); else { bump(); window.scrollTo({ top: 0 }); } },
+  hobbyClose() { UI.set('hobbyOpen', null); bump(); window.scrollTo({ top: 0 }); },
   hobbyCover(d) { pickImage(dataUrl => { const m = Store.put('media', { ownerCol: 'hobbies', ownerId: d.id, kind: 'cover', dataUrl }); Store.patch('hobbies', d.id, { coverId: m.id, coverUrl: '' }); toast('Cover updated'); }, 1200); },
   hobbyLog(d) { openRecord('hobbyLogs', null, { hobbyId: d.id }, { title: 'Log an entry' }); },
   hobbyAddPhoto(d) { pickImage(dataUrl => { Store.put('media', { ownerCol: 'hobbies', ownerId: d.id, kind: 'image', dataUrl, caption: '' }); toast('Added to collection'); }, 1000); },
   hobbyAddText(d) { formModal({ title: 'Add a piece of writing', submitLabel: 'Add', fields: [{ key: 'caption', label: 'Title' }, { key: 'text', label: 'Text', type: 'textarea', rows: 8, required: true }], onSave: v => { Store.put('media', { ownerCol: 'hobbies', ownerId: d.id, kind: 'text', text: v.text, caption: v.caption }); } }); },
-  exploreStart(d) { const e = Store.get('explore', d.id); const h = Store.put('hobbies', { name: e.title, status: 'Want to Try', tracking: 'notes', why: e.note || '' }); Store.remove('explore', d.id); toast(`${e.title} added as a hobby`, { undo: () => { Store.remove('hobbies', h.id); Store.put('explore', e); } }); },
+  exploreStart(d) { const e = Store.get('explore', d.id); const h = Store.put('hobbies', { name: e.title, status: 'Want to Try', tracking: 'notes', why: e.note || '', links: [] }); Store.remove('explore', d.id); toast(`${e.title} added as a hobby`, { undo: () => { Store.remove('hobbies', h.id); Store.put('explore', e); } }); Actions.hobbyOpen({ id: h.id }); },
   exploreQuick(d, el) { const inp = el.tagName === 'INPUT' ? el : $('input', el.closest('.quickadd')); const t = inp.value.trim(); if (!t) return; Store.put('explore', { title: t }); inp.value = ''; },
 });
-function hobbyDetail(h) {
-  const logs = Store.all('hobbyLogs').filter(l => l.hobbyId === h.id).sort(byKey('date', -1));
-  const media = Store.all('media').filter(m => m.ownerCol === 'hobbies' && m.ownerId === h.id && m.kind !== 'cover').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  const projects = Store.all('projects').filter(p => !p.archived && (p.hobbyId === h.id || (p.area === 'hobbies' && (p.name || '').toLowerCase().includes(h.name.toLowerCase()))));
-  const cover = hobbyCover(h); const total = h.tracking === 'count' ? logs.reduce((s, l) => s + (l.count || 0), 0) : logs.length;
-  return `<div class="card stack">${cover ? `<div class="cover-strip" style="background-image:url('${esc(cover)}')"></div>` : ''}
-    <div class="row-nw between"><div class="grow"><div class="eyebrow">Hobby</div><h2>${esc(h.name)}</h2></div><button class="btn ghost sm" type="button" data-act="edit" data-col="hobbies" data-id="${h.id}">${icon('edit')} Edit</button><button class="btn icon ghost" type="button" data-act="hobbyClose" aria-label="Close">${icon('x')}</button></div>
-    <div class="row small"><span class="pill accent">${esc(h.status)}</span>${h.intention ? `<span class="pill">${icon('flag')} ${esc(h.intention)}</span>` : ''}${logs.length ? `<span class="muted num">${h.tracking === 'count' ? `${total} ${esc((h.countLabel || 'logged').toLowerCase())}` : plural(logs.length, 'entry', 'entries')}</span>` : ''}<button class="btn ghost sm" type="button" data-act="hobbyCover" data-id="${h.id}">${icon('image')} Cover photo</button></div>
-    ${h.why ? `<p><span class="muted">Why:</span> ${esc(h.why)}</p>` : ''}
-    <div class="grid grid-2">
-      <div class="stack-s"><div class="row-nw between"><h4>${h.tracking === 'count' ? esc(h.countLabel || 'Log') : h.tracking === 'sessions' ? 'Practice log' : 'Notes'}</h4><button class="btn sm" type="button" data-act="hobbyLog" data-id="${h.id}">${icon('plus')} Entry</button></div>${logs.length ? `<div class="list">${logs.slice(0, 12).map(l => `<div class="item"><div class="body"><div class="title" data-act="edit" data-col="hobbyLogs" data-id="${l.id}">${l.count != null ? `<strong class="num">${l.count}</strong> · ` : ''}${l.minutes ? `${l.minutes} min · ` : ''}${esc(l.note || 'Logged')}</div><div class="meta">${esc(D.fmt(l.date, 'long'))}</div></div>${menuBtn('hobbyLogs', l.id)}</div>`).join('')}</div>` : '<p class="muted small">Nothing logged. There is no streak here; log when it feels useful.</p>'}</div>
-      <div class="stack-s"><div class="row-nw between"><h4>Ideas & resources</h4></div>${inlineArea('hobbies', h.id, 'ideas', h.ideas, 'Places, books, drills, links…', 5)}
-        <h4 class="mt">Related projects</h4>${projects.length ? `<div class="stack-s">${projects.map(p => projectCard(p, { hideArea: true })).join('')}</div>` : '<p class="muted small">None linked.</p>'}<button class="btn ghost sm" type="button" data-act="new" data-col="projects" data-area="hobbies" data-hobby-id="${h.id}" data-name="${esc(h.name)}: ">${icon('plus')} Project for this hobby</button></div>
-    </div>
-    <div class="stack-s"><div class="row-nw between"><h4>Collection</h4><div class="row"><button class="btn sm" type="button" data-act="hobbyAddPhoto" data-id="${h.id}">${icon('image')} Photo</button><button class="btn sm" type="button" data-act="hobbyAddText" data-id="${h.id}">${icon('pen')} Writing</button></div></div>
-      ${media.length ? `<div class="media-grid">${media.map(m => `<div class="media-item">${m.kind === 'image' ? `<img src="${m.dataUrl}" alt="${esc(m.caption || '')}">` : `<div class="txt">${esc(m.text)}</div>`}${m.caption ? `<div class="cap">${esc(m.caption)}</div>` : ''}<button class="btn icon sm x" type="button" data-act="recMenu" data-col="media" data-id="${m.id}" aria-label="Options">${icon('more')}</button></div>`).join('')}</div>` : '<p class="muted small">Photos, poems, or anything you make. Images are shrunk to keep storage small.</p>'}</div></div>`;
+function hobbyLogLine(l) { const bits = []; if (l.count != null && l.count !== '') bits.push(`<b class="num">${l.count}</b>`); if (l.minutes) bits.push(`${l.minutes} min`); return `<div class="hb-log"><button type="button" class="hb-lb" data-act="edit" data-col="hobbyLogs" data-id="${l.id}"><span class="hb-ld">${esc(D.rel(l.date) === 'Today' || D.rel(l.date) === 'Yesterday' ? D.rel(l.date) : D.fmt(l.date, 'short'))}</span><span class="hb-lt">${bits.length ? bits.join(' · ') + ' · ' : ''}${esc(l.note || 'Logged')}</span></button>${menuBtn('hobbyLogs', l.id)}</div>`; }
+/* ---------- hobby page: learn, try, buy, log, keep ---------- */
+const HB_STAGES = [{ k: 0, label: 'Want to learn', ic: 'circle' }, { k: 1, label: 'Learning', ic: 'activity' }, { k: 2, label: 'Got it', ic: 'check' }];
+function hbList(h, k) { return Array.isArray(h[k]) ? h[k] : []; }
+function hbMoney(n) { return n ? money(n).replace(/\.00$/, '') : ''; }
+function hbParseBuy(v) { let s = (v || '').trim(); let url = ''; const m = s.match(/(https?:\/\/\S+|www\.\S+)/i); if (m) { url = /^www\./i.test(m[1]) ? 'https://' + m[1] : m[1]; s = s.replace(m[1], ' '); } let price = 0; const pm = s.match(/\$\s?(\d[\d,]*(?:\.\d{1,2})?)|(\d[\d,]*(?:\.\d{1,2})?)\s?\$/); if (pm) { price = parseFloat((pm[1] || pm[2]).replace(/,/g, '')); s = s.replace(pm[0], ' '); } return { name: s.replace(/\s{2,}/g, ' ').replace(/[\s\-–—:|,]+$/, '').trim(), price, url }; }
+function hbSkills(h) {
+  const list = hbList(h, 'skills'); const got = list.filter(x => x.stage === 2).length; const order = x => x.stage === 1 ? 0 : x.stage === 0 ? 1 : 2;
+  const rows = list.slice().sort((a, b) => order(a) - order(b));
+  return `<div class="card stack-s hb-box hb-o2"><div class="row-nw between"><h3>${icon('book')} Skills to learn</h3>${list.length ? `<span class="small muted num">${got} of ${list.length} learned</span>` : ''}</div>
+    ${list.length ? `<div class="hb-skbar">${list.map(x => `<i class="s${x.stage || 0}"></i>`).join('')}</div>` : ''}
+    <div class="hb-rows">${rows.map(x => { const st = HB_STAGES[x.stage || 0]; return `<div class="hb-row hb-sk s${x.stage || 0}"><button type="button" class="hb-stage" data-act="hbSkill" data-hid="${h.id}" data-iid="${x.id}" title="${st.label} — tap to move on">${icon(st.ic)}<span>${st.label}</span></button><input class="hb-in" data-hbi="${h.id}|skills|${x.id}|name" value="${esc(x.name)}" aria-label="Skill"><button type="button" class="btn icon ghost sm" data-act="hbItemMenu" data-hid="${h.id}" data-list="skills" data-iid="${x.id}" aria-label="Options">${icon('more')}</button></div>`; }).join('')}</div>
+    <div class="quickadd sm"><input class="input sm" id="hbadd_skills_${h.id}" placeholder="A skill to learn… e.g. Manual exposure (Enter)" data-enter="hbAdd" data-hid="${h.id}" data-list="skills" autocomplete="off"></div></div>`;
 }
+function hbTries(h) {
+  const list = hbList(h, 'tries'); const open = list.filter(x => !x.done), done = list.filter(x => x.done).sort((a, b) => (b.doneAt || '').localeCompare(a.doneAt || ''));
+  return `<div class="card stack-s hb-box hb-o3"><div class="row-nw between"><h3>${icon('compass')} Things to try</h3>${done.length ? `<span class="small muted num">${done.length} tried</span>` : ''}</div>
+    <div class="hb-rows">${open.map(x => `<div class="hb-row"><input type="checkbox" class="cb" data-act="hbTry" data-hid="${h.id}" data-iid="${x.id}" aria-label="Tried it"><input class="hb-in" data-hbi="${h.id}|tries|${x.id}|text" value="${esc(x.text)}" aria-label="Idea"><button type="button" class="btn icon ghost sm" data-act="hbItemMenu" data-hid="${h.id}" data-list="tries" data-iid="${x.id}" aria-label="Options">${icon('more')}</button></div>`).join('') || (list.length ? '' : '<p class="small muted">Techniques, places, challenges, styles — little experiments.</p>')}</div>
+    <div class="quickadd sm"><input class="input sm" id="hbadd_tries_${h.id}" placeholder="Something to try… e.g. Shoot a whole roll at night (Enter)" data-enter="hbAdd" data-hid="${h.id}" data-list="tries" autocomplete="off"></div>
+    ${done.length ? `<details data-ukey="hbtried_${h.id}" ${openAttr('hbtried_' + h.id, false)}><summary class="small muted" style="cursor:pointer">Tried (${done.length})</summary><div class="hb-rows">${done.map(x => `<div class="hb-row done"><input type="checkbox" class="cb" checked data-act="hbTry" data-hid="${h.id}" data-iid="${x.id}" aria-label="Not tried yet"><span class="grow">${esc(x.text)}</span><span class="tiny faint">${x.doneAt ? esc(D.fmt(x.doneAt, 'short')) : ''}</span></div>`).join('')}</div></details>` : ''}</div>`;
+}
+function hbGear(h) {
+  const list = hbList(h, 'gear'); const want = list.filter(x => !x.owned), own = list.filter(x => x.owned); const total = want.reduce((s, x) => s + (Number(x.price) || 0), 0);
+  return `<div class="card stack-s hb-box hb-o4"><div class="row-nw between"><h3>${icon('bag')} Wishlist</h3>${total ? `<span class="small muted num">${hbMoney(total)} total</span>` : ''}</div>
+    <div class="hb-rows">${want.map(x => `<div class="hb-row hb-buy"><input class="hb-in" data-hbi="${h.id}|gear|${x.id}|name" value="${esc(x.name)}" aria-label="Item"><input class="hb-price num" data-hbi="${h.id}|gear|${x.id}|price" value="${x.price ? x.price : ''}" placeholder="$" inputmode="decimal" aria-label="Price">${x.url ? `<a class="btn icon ghost sm" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="Open link" title="${esc(Space.host(x.url))}">${icon('link')}</a>` : ''}<button type="button" class="chipbtn sm" data-act="hbGot" data-hid="${h.id}" data-iid="${x.id}" title="Bought it — move to My gear">${icon('check')}<span>Got it</span></button><button type="button" class="btn icon ghost sm" data-act="hbItemMenu" data-hid="${h.id}" data-list="gear" data-iid="${x.id}" aria-label="Options">${icon('more')}</button></div>`).join('') || '<p class="small muted">Gear, books, courses, supplies you’d like. Paste a price and link too.</p>'}</div>
+    <div class="quickadd sm"><input class="input sm" id="hbadd_gear_${h.id}" placeholder="Something to buy… e.g. 50mm lens $250 https://…" data-enter="hbAdd" data-hid="${h.id}" data-list="gear" autocomplete="off"></div>
+    ${own.length ? `<details data-ukey="hbgear_${h.id}" ${openAttr('hbgear_' + h.id, false)}><summary class="small muted" style="cursor:pointer">My gear (${own.length})</summary><div class="hb-rows">${own.map(x => `<div class="hb-row done"><span class="grow">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</span><span class="tiny faint">${x.price ? hbMoney(x.price) + ' · ' : ''}${x.boughtAt ? esc(D.fmt(x.boughtAt, 'short')) : ''}</span><button type="button" class="btn icon ghost sm" data-act="hbItemMenu" data-hid="${h.id}" data-list="gear" data-iid="${x.id}" aria-label="Options">${icon('more')}</button></div>`).join('')}</div></details>` : ''}</div>`;
+}
+function hobbyPage(h) {
+  const logs = Store.all('hobbyLogs').filter(l => l.hobbyId === h.id).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+  const media = Store.all('media').filter(m => m.ownerCol === 'hobbies' && m.ownerId === h.id && m.kind !== 'cover').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const projects = Store.all('projects').filter(p => !p.archived && (p.hobbyId === h.id || (p.area === 'hobbies' && (p.name || '').toLowerCase().includes((h.name || '').toLowerCase()))));
+  const cover = hobbyCover(h); const mk = D.monthKey(D.today()); const month = logs.filter(l => (l.date || '').startsWith(mk)); const mins = month.reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+  const sk = hbList(h, 'skills'), learning = sk.filter(x => x.stage === 1); const wish = hbList(h, 'gear').filter(x => !x.owned);
+  return `<div class="pj-page hb-page" style="--pc:var(--accent)">
+    <div class="pj-top"><button class="btn ghost sm" type="button" data-act="hobbyClose">${icon('chevronl')} Hobbies</button><span class="grow"></span><button class="btn ghost sm" type="button" data-act="hobbyCover" data-id="${h.id}">${icon('image')} ${cover ? 'Change cover' : 'Add cover'}</button>${menuBtn('hobbies', h.id)}</div>
+    ${cover ? `<div class="hb-cover" style="background-image:url('${esc(cover)}')"></div>` : ''}
+    <div class="pj-head"><span class="hb-ic">${icon(h.icon || 'sparkle')}</span><input class="pj-name" data-sp="hobbies|${h.id}|name" value="${esc(h.name)}" aria-label="Hobby name" autocomplete="off"></div>
+    <div class="pj-chips"><label class="pj-chip"><span>Status</span><select class="select sm" data-sp="hobbies|${h.id}|status">${optList(HOBBY_STATUS, h.status)}</select></label>
+      ${learning.length ? `<span class="pj-chip"><span>Learning</span><b class="hb-stat truncate">${esc(learning.map(x => x.name).slice(0, 2).join(', '))}${learning.length > 2 ? ` +${learning.length - 2}` : ''}</b></span>` : ''}
+      ${wish.length ? `<span class="pj-chip"><span>Wishlist</span><b class="hb-stat">${wish.length}${wish.some(x => x.price) ? ` · ${hbMoney(wish.reduce((s, x) => s + (Number(x.price) || 0), 0))}` : ''}</b></span>` : ''}
+      ${month.length ? `<span class="pj-chip"><span>This month</span><b class="hb-stat">${plural(month.length, 'log')}${mins ? ` · ${mins >= 60 ? (Math.round(mins / 6) / 10) + ' h' : mins + ' min'}` : ''}</b></span>` : ''}</div>
+    <input class="pj-outcome" data-sp="hobbies|${h.id}|intention" value="${esc(h.intention || '')}" placeholder="An intention, if you want one — e.g. one photo walk a week (optional)" aria-label="Intention" autocomplete="off">
+    ${h.why ? `<p class="small muted">${icon('heart')} ${esc(h.why)}</p>` : ''}
+    <div class="pj-grid hb-grid">
+      <div class="pj-main stack-l">${hbSkills(h)}${hbTries(h)}<div class="hb-o5">${ownerNotes('hobbies', h, { empty: 'Favourite techniques, places, inspiration, what you learned at a class — one note or fifty. Each opens in its own editor (⤢ for full screen).' })}</div></div>
+      <div class="pj-side">
+        <div class="card stack-s hb-o1"><div class="row-nw between"><h3>${icon('pen')} Log</h3><span class="faint small num">${logs.length || ''}</span></div>
+          <div class="quickadd sm hb-qa"><input class="input sm" id="hbq_${h.id}" placeholder="What did you do? (Enter)" data-enter="hobbyQuickLog" data-id="${h.id}" autocomplete="off"><input class="input sm num" id="hbm_${h.id}" inputmode="numeric" placeholder="min" aria-label="Minutes (optional)" data-enter="hobbyQuickLog" data-id="${h.id}"><button class="btn sm primary" type="button" data-act="hobbyQuickLog" data-id="${h.id}" aria-label="Log it">${icon('plus')}</button></div>
+          ${logs.length ? `<div class="hb-logs">${logs.slice(0, UI.get('hbAll') ? 200 : 6).map(hobbyLogLine).join('')}</div>${logs.length > 6 && !UI.get('hbAll') ? `<button class="btn ghost sm" type="button" data-act="setUi" data-k="hbAll" data-v="1">Show all ${logs.length}</button>` : ''}` : '<p class="small muted">No streaks, no pressure — jot it down when you feel like it.</p>'}</div>
+        ${hbGear(h)}
+        <div class="hb-o6">${Space.linksHtml('hobbies', h, { empty: 'Tutorials, shops, creators you follow, places…' })}</div>
+        <div class="card stack-s hb-o7"><div class="row-nw between"><h3>${icon('layers')} Projects</h3></div>${projects.length ? `<div class="stack-s">${projects.map(p => `<button type="button" class="hb-proj" style="--pc:${Projects.color(p)}" data-act="projectOpen" data-id="${p.id}"><span class="pj-dot"></span><span class="grow truncate">${esc(p.name)}</span><span class="tiny muted num">${Projects.progress(p).done}/${Projects.progress(p).total}</span></button>`).join('')}</div>` : '<p class="small muted">A zine, an exhibition, a 30-day challenge…</p>'}<button class="btn ghost sm" type="button" data-act="projectNew" data-area="hobbies" data-hobby-id="${h.id}" data-name="${esc(h.name)}: ">${icon('plus')} New project</button></div>
+      </div>
+    </div>
+    <div class="card stack-s"><div class="row-nw between"><h3>${icon('image')} Collection</h3><div class="row"><button class="btn sm" type="button" data-act="hobbyAddPhoto" data-id="${h.id}">${icon('image')} Photo</button><button class="btn sm" type="button" data-act="hobbyAddText" data-id="${h.id}">${icon('pen')} Writing</button></div></div>
+      ${media.length ? `<div class="media-grid">${media.map(m => `<div class="media-item">${m.kind === 'image' ? `<img src="${m.dataUrl}" alt="${esc(m.caption || '')}" loading="lazy">` : `<div class="txt">${esc(m.text)}</div>`}${m.caption ? `<div class="cap">${esc(m.caption)}</div>` : ''}<button class="btn icon sm x" type="button" data-act="recMenu" data-col="media" data-id="${m.id}" aria-label="Options">${icon('more')}</button></div>`).join('')}</div>` : '<p class="muted small">Your favourite shots, pieces, finished things. Images are shrunk to keep storage small.</p>'}</div>
+  </div>`;
+}
+function hbPatchList(hid, k, fn) { const h = Store.get('hobbies', hid); if (!h) return; const before = hbList(h, k); const after = fn(before.map(x => Object.assign({}, x))); Store.patch('hobbies', hid, { [k]: after }); return before; }
+Object.assign(Actions, {
+  hbAdd(d, el) {
+    const v = el.value.trim(); if (!v) return; let item;
+    if (d.list === 'skills') item = { id: uid(), name: v, stage: 0 };
+    else if (d.list === 'tries') item = { id: uid(), text: v, done: false };
+    else { const p = hbParseBuy(v); if (!p.name) { toast('Add a name for it'); return; } item = { id: uid(), name: p.name, price: p.price || 0, url: p.url, owned: false }; }
+    hbPatchList(d.hid, d.list, a => a.concat(item)); el.value = ''; setTimeout(() => { const n = $('#' + CSS.escape(el.id)); if (n) n.focus(); }, 60);
+  },
+  hbSkill(d) { let next; hbPatchList(d.hid, 'skills', a => a.map(x => x.id === d.iid ? Object.assign(x, { stage: next = ((x.stage || 0) + 1) % 3 }) : x)); if (next === 2) toast('Skill unlocked 🎉'); },
+  hbTry(d) { hbPatchList(d.hid, 'tries', a => a.map(x => x.id === d.iid ? Object.assign(x, { done: !x.done, doneAt: x.done ? '' : D.today() }) : x)); },
+  hbGot(d) { const before = hbPatchList(d.hid, 'gear', a => a.map(x => x.id === d.iid ? Object.assign(x, { owned: true, boughtAt: D.today() }) : x)); toast('Moved to My gear', { undo: () => Store.patch('hobbies', d.hid, { gear: before }) }); },
+  hbItemMenu(d, el) {
+    const h = Store.get('hobbies', d.hid); const it = hbList(h, d.list).find(x => x.id === d.iid); if (!it) return;
+    const items = [{ label: 'Move up', icon: 'up', act: () => hbPatchList(d.hid, d.list, a => { const i = a.findIndex(x => x.id === d.iid); if (i > 0) [a[i - 1], a[i]] = [a[i], a[i - 1]]; return a; }) }];
+    if (d.list === 'skills') HB_STAGES.filter(s => s.k !== (it.stage || 0)).forEach(s => items.push({ label: `Mark “${s.label}”`, icon: s.ic, act: () => hbPatchList(d.hid, 'skills', a => a.map(x => x.id === d.iid ? Object.assign(x, { stage: s.k }) : x)) }));
+    if (d.list === 'gear') { items.push({ label: it.url ? 'Change link' : 'Add a link', icon: 'link', act: () => formModal({ title: it.name, submitLabel: 'Save', fields: [{ key: 'url', label: 'Link', type: 'url' }], values: { url: it.url || '' }, onSave: v => hbPatchList(d.hid, 'gear', a => a.map(x => x.id === d.iid ? Object.assign(x, { url: v.url ? (Space.parseLink(v.url) || { url: v.url }).url : '' }) : x)) }) }); if (it.owned) items.push({ label: 'Back to wishlist', icon: 'bag', act: () => hbPatchList(d.hid, 'gear', a => a.map(x => x.id === d.iid ? Object.assign(x, { owned: false, boughtAt: '' }) : x)) }); else items.push({ label: 'Add as a task (to buy)', icon: 'tasks', act: () => { Store.put('tasks', { title: `Buy: ${it.name}`, area: 'hobbies', status: 'Next', priority: 'Low' }); toast('Added to Tasks'); } }); }
+    if (d.list === 'skills' || d.list === 'tries') items.push({ label: 'Make it a task', icon: 'tasks', act: () => { Store.put('tasks', { title: d.list === 'skills' ? `Practise: ${it.name}` : `Try: ${it.text}`, area: 'hobbies', status: 'Next', priority: 'Low' }); toast('Added to Tasks'); } });
+    items.push({ label: 'Remove', icon: 'trash', danger: true, act: () => { const before = hbPatchList(d.hid, d.list, a => a.filter(x => x.id !== d.iid)); toast('Removed', { undo: () => Store.patch('hobbies', d.hid, { [d.list]: before }) }); } });
+    openMenu(el, items);
+  },
+});
+document.addEventListener('change', e => {
+  const el = e.target.closest && e.target.closest('[data-hbi]'); if (!el) return; const [hid, k, iid, field] = el.dataset.hbi.split('|');
+  let v = el.value.trim(); if (field === 'price') { v = parseFloat(v.replace(/[$,\s]/g, '')) || 0; } else if (!v) { const h = Store.get('hobbies', hid); const it = h && hbList(h, k).find(x => x.id === iid); el.value = it ? it[field] || '' : ''; return; }
+  hbPatchList(hid, k, a => a.map(x => x.id === iid ? Object.assign(x, { [field]: v }) : x));
+});
+document.addEventListener('keydown', e => { const el = e.target.closest && e.target.closest('input[data-hbi]'); if (el && e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+Object.assign(Actions, {
+  hobbyQuickLog(d, el) {
+    const box = el.closest('.quickadd'); const t = $(`#hbq_${CSS.escape(d.id)}`, box); const m = $(`#hbm_${CSS.escape(d.id)}`, box); const note = t.value.trim(); const mins = parseInt(m.value, 10);
+    if (!note && !(mins > 0)) { t.focus(); return; } const l = Store.put('hobbyLogs', Object.assign({ hobbyId: d.id, date: D.today(), note }, mins > 0 ? { minutes: mins } : {})); t.value = ''; m.value = '';
+    toast('Logged', { undo: () => Store.remove('hobbyLogs', l.id) }); setTimeout(() => { const n = $('#hbq_' + CSS.escape(d.id)); if (n) n.focus(); }, 60);
+  },
+  hobbyNew(d = {}) { formModal({ title: 'New hobby', submitLabel: 'Create & open', fields: [{ key: 'name', label: 'Hobby', required: true, placeholder: 'e.g. Film photography, Poetry, Climbing' }, { key: 'status', label: 'Status', type: 'select', options: HOBBY_STATUS }], values: { name: d.name || '', status: d.status || 'Active' }, onSave: v => { const h = Store.put('hobbies', { name: v.name.trim(), status: v.status, icon: 'sparkle', tracking: 'notes', links: [] }); setTimeout(() => Actions.hobbyOpen({ id: h.id }), 30); } }); },
+});
 registerPage({
   id: 'hobbies', title: 'Hobbies', icon: 'camera',
   render() {
     const openId = UI.get('hobbyOpen'); const h = openId ? Store.get('hobbies', openId) : null;
+    if (h && !h.archived) return hobbyPage(h);
     const list = Store.all('hobbies').filter(x => !x.archived).sort((a, b) => HOBBY_STATUS.indexOf(a.status) - HOBBY_STATUS.indexOf(b.status) || a.name.localeCompare(b.name));
     const explore = Store.all('explore');
-    return `<div class="page-head"><div><h1>Hobbies</h1><p>Things that make life richer. Track each the way it deserves, or not at all.</p></div><button class="btn primary" type="button" data-act="new" data-col="hobbies">${icon('plus')} Add hobby</button></div>
-      <div class="stack-l">${h ? hobbyDetail(h) : ''}
-      ${list.length ? `<div class="gallery">${list.map(x => { const c = hobbyCover(x); const logs = Store.all('hobbyLogs').filter(l => l.hobbyId === x.id); return `<button class="hobby-card" type="button" data-act="hobbyOpen" data-id="${x.id}"><div class="cover" style="${c ? `background-image:url('${esc(c)}')` : ''}">${c ? '' : icon(x.icon || 'sparkle')}</div><div class="cb-body"><div class="row-nw between"><strong>${esc(x.name)}</strong><span class="pill ${x.status === 'Active' ? 'accent' : ''}">${esc(x.status)}</span></div><span class="small muted">${x.intention ? esc(x.intention) : logs.length ? plural(logs.length, 'entry', 'entries') : (x.why ? esc(x.why.slice(0, 60)) : 'Tap to add details')}</span></div></button>`; }).join('')}</div>` : emptyState('No hobbies yet.', `<button class="btn primary" type="button" data-act="new" data-col="hobbies">Add your first</button>`)}
+    return `<div class="page-head"><div><h1>Hobbies</h1><p>Things that make life richer. Each one has a page for skills to learn, things to try, a wishlist, notes and a log.</p></div><button class="btn primary" type="button" data-act="hobbyNew">${icon('plus')} Add hobby</button></div>
+      <div class="stack-l">
+      ${list.length ? `<div class="gallery">${list.map(x => { const c = hobbyCover(x); const logs = Store.all('hobbyLogs').filter(l => l.hobbyId === x.id).sort(byKey('date', -1)); return `<button class="hobby-card" type="button" data-act="hobbyOpen" data-id="${x.id}"><div class="cover" style="${c ? `background-image:url('${esc(c)}')` : ''}">${c ? '' : icon(x.icon || 'sparkle')}</div><div class="cb-body"><div class="row-nw between"><strong>${esc(x.name)}</strong><span class="pill ${x.status === 'Active' ? 'accent' : ''}">${esc(x.status)}</span></div><span class="small muted">${logs.length ? `Last: ${esc(logs[0].note ? logs[0].note.slice(0, 40) : 'logged')} · ${esc(D.rel(logs[0].date).toLowerCase())}` : x.intention ? esc(x.intention) : 'Tap to open'}</span>${(() => { const l = hbList(x, 'skills').filter(s => s.stage === 1); const w = hbList(x, 'gear').filter(g => !g.owned).length; const t = hbList(x, 'tries').filter(g => !g.done).length; const bits = []; if (l.length) bits.push(`${icon('book')} ${esc(l[0].name)}`); if (t) bits.push(`${icon('compass')} ${t} to try`); if (w) bits.push(`${icon('bag')} ${w}`); return bits.length ? `<span class="hb-mini tiny muted">${bits.join('<i></i>')}</span>` : ''; })()}</div></button>`; }).join('')}</div>` : emptyState('No hobbies yet.', `<button class="btn primary" type="button" data-act="hobbyNew">Add your first</button>`)}
       <div class="card stack-s"><div class="row-nw between"><h3>Explore something new</h3></div><div class="quickadd"><input class="input" id="qa_explore" placeholder="Something I'd like to try…" data-enter="exploreQuick"><button class="btn" type="button" data-act="exploreQuick">${icon('plus')}</button></div>${explore.length ? `<div class="list">${explore.map(e => `<div class="item"><div class="body"><div class="title" data-act="edit" data-col="explore" data-id="${e.id}">${esc(e.title)}</div>${e.note ? `<div class="meta">${esc(e.note)}</div>` : ''}</div><button class="btn sm" type="button" data-act="exploreStart" data-id="${e.id}">Start it</button>${menuBtn('explore', e.id)}</div>`).join('')}</div>` : '<p class="muted small">A list for curiosity: things you might try someday.</p>'}</div></div>`;
   },
+  mount(root) { Space.mountDocs(root); },
 });
 registerSearch(q => Store.all('hobbies').filter(h => matchText(q, h.name, h.why, h.ideas)).map(h => ({ kind: 'Hobby', title: h.name, sub: h.status, open: () => Actions.hobbyOpen({ id: h.id }) })));
 
@@ -6588,27 +7137,92 @@ function weeklyReview() {
     <h4>${step + 1}. ${WEEKLY_STEPS[step]}</h4>${bodies[step]}
     <div class="row between"><button class="btn" type="button" data-act="reviewStep" data-n="${Math.max(0, step - 1)}" ${step === 0 ? 'disabled' : ''}>${icon('chevronl')} Back</button>${step < WEEKLY_STEPS.length - 1 ? `<button class="btn primary" type="button" data-act="reviewStep" data-n="${step + 1}">Next ${icon('chevron')}</button>` : `<button class="btn primary" type="button" data-act="reviewDone" data-ws="${ws}">${icon('check')} Finish review</button>`}</div></div>`;
 }
-function monthlyReview() {
-  const mk = UI.get('mrMonth') || D.monthKey(D.today()); const m = Store.get('months', mk) || { id: mk }; const r = m.review || {};
-  const areas = [['finances', 'Finances'], ['research', 'Research'], ['health', 'Health & energy'], ['faith', 'Faith'], ['relationships', 'Relationships'], ['hobbies', 'Hobbies'], ['creative', 'Creative work']];
-  return `<div class="card stack"><div class="row between"><h3>Monthly review — ${esc(D.monthLabel(mk))}</h3>${monthNav('mrMonth', mk)}</div><p class="small muted">A paragraph each is plenty. The Finances tab has its own money review.</p>
-    <div class="form-grid">${areas.map(([k, l]) => `<div class="field"><label for="mr_${k}">${l}</label><textarea class="textarea" id="mr_${k}" rows="3" data-mreview2="${k}">${esc(r[k] || '')}</textarea></div>`).join('')}
-    <div class="field span"><label for="mr_goals">Goals to continue / change / pause</label><textarea class="textarea" id="mr_goals" rows="3" data-mreview2="goals">${esc(r.goals || '')}</textarea></div></div></div>`;
+/* ---------- Goals board ---------- */
+const GOAL_HORIZONS = ['This month', 'This quarter', 'This year', 'Longer'];
+function goalProgress(g) { const ps = Store.all('projects').filter(p => p.goalId === g.id && !p.archived); let done = 0, total = 0; ps.forEach(p => { const pr = Projects.progress(p); done += pr.done; total += pr.total; }); return { ps, done, total, pct: total ? done / total * 100 : (ps.length && ps.every(p => p.status === 'Completed') ? 100 : 0) }; }
+function goalCard(g) {
+  const pr = goalProgress(g);
+  return `<div class="gl-card ${g.status !== 'Active' ? 'muted-card' : ''}" style="--ac:var(--t-${esc(g.area || 'other')})">
+    <div class="gl-top"><button type="button" class="gl-star ${g.featured ? 'on' : ''}" data-act="goalFeature" data-id="${g.id}" aria-label="${g.featured ? 'Remove from Home' : 'Show on Home'}" title="${g.featured ? 'Showing on Home' : 'Show on Home'}">${icon('star')}</button><button type="button" class="gl-title" data-act="edit" data-col="goals" data-id="${g.id}">${esc(g.title)}</button>${menuBtn('goals', g.id)}</div>
+    ${g.why ? `<p class="gl-why">${esc(g.why)}</p>` : ''}
+    <div class="row small">${areaChip(g.area)}${g.status !== 'Active' ? `<span class="pill">${esc(g.status)}</span>` : ''}</div>
+    ${pr.ps.length ? `<div class="gl-pr">${pr.total ? `${bar(pr.pct)}<span class="tiny muted num">${pr.done}/${pr.total}</span>` : ''}</div><div class="gl-ps">${pr.ps.map(p => `<button type="button" class="proj-pill pill" data-act="projectOpen" data-id="${p.id}"><i style="background:${Projects.color(p)}"></i>${esc(p.name)}</button>`).join('')}</div>` : ''}
+  </div>`;
 }
+function goalsBoard() {
+  const goals = Store.all('goals').filter(g => !g.archived); const live = goals.filter(g => g.status === 'Active'); const rest = goals.filter(g => g.status !== 'Active');
+  const mk = D.monthKey(D.today()); const focus = ((Store.get('months', mk) || {}).focus || []).filter(x => x && x.trim());
+  return `<div class="stack-l">
+    ${focus.length ? `<div class="card gl-focus"><div class="eyebrow">${esc(D.monthLabel(mk))} focus</div><ol>${focus.map(f => `<li>${esc(f)}</li>`).join('')}</ol><button class="btn ghost sm" type="button" data-act="tab" data-scope="goals" data-tab="monthly">Edit in monthly review</button></div>` : ''}
+    <div class="gl-board">${GOAL_HORIZONS.map(hz => { const l = live.filter(g => (g.horizon || 'This year') === hz); return `<div class="gl-col"><div class="gl-ch"><h3>${hz}</h3><span class="faint small num">${l.length || ''}</span></div>
+      ${l.map(goalCard).join('')}
+      <div class="quickadd sm gl-add"><input class="input sm" id="gq_${hz.replace(/\W/g, '')}" placeholder="+ Add a goal" data-enter="goalQuick" data-horizon="${hz}" autocomplete="off"></div></div>`; }).join('')}</div>
+    ${rest.length ? `<details class="card"><summary class="small muted" style="cursor:pointer">Done, paused & dropped (${rest.length})</summary><div class="gl-rest">${rest.map(goalCard).join('')}</div></details>` : ''}
+    ${goals.length ? '' : `<p class="small muted">Tip: star a goal to keep it on your Home page. Link projects to a goal from the project page to see progress here.</p>`}
+  </div>`;
+}
+
+/* ---------- Monthly review ---------- */
+const MR_LEGACY = { finance: 'finances', research: 'research', gym: 'health', islam: 'faith', personal: 'relationships', hobbies: 'hobbies', writing: 'creative' };
+const MR_FACES = ['', 'Rough', 'Meh', 'Okay', 'Good', 'Great'];
+function mrStats(mk) {
+  const out = []; const inMonth = d => (d || '').startsWith(mk); const msDate = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+  const tile = (l, v, sub) => out.push({ l, v, sub });
+  try { tile('Tasks done', Store.all('tasks').filter(t => t.completedAt && msDate(t.completedAt) === mk).length); } catch (e) {}
+  try { tile('Workouts', Store.all('workouts').filter(w => w.status === 'done' && inMonth(w.date)).length); } catch (e) {}
+  try { const ms = TT.all().filter(e => TT.dateOf(e.startMs).startsWith(mk)).reduce((s, e) => s + TT.dur(e), 0); if (ms) tile('Hours tracked', Math.round(ms / 36e5 * 10) / 10); } catch (e) {}
+  try { const t = Fin.totals(mk); if (t.count) tile('Spent', money(t.spending), t.income ? `${money(t.income)} in` : ''); } catch (e) {}
+  try { const n = Store.all('hobbyLogs').filter(l => inMonth(l.date)).length; if (n) tile('Hobby logs', n); } catch (e) {}
+  try { const a = H75.current(); if (a) { let n = 0; D.range(`${mk}-01`, D.monthEnd(mk)).forEach(d => { if (d >= a.start && d <= D.today() && H75.progress(a, d).complete) n++; }); tile('75 Hard days', n); } } catch (e) {}
+  return out;
+}
+function monthlyReview() {
+  const mk = UI.get('mrMonth') || D.monthKey(D.today()); const m = Store.get('months', mk) || { id: mk }; const r = m.review || {}; const prev = (Store.get('months', D.addMonths(mk, -1)) || {}).review || {};
+  const nk = D.addMonths(mk, 1); const next = (Store.get('months', nk) || {}).focus || [];
+  const ratings = r.ratings || {}; const notes = r.areaNotes || {}; const checks = r.goalCheck || {};
+  const areas = AREAS.filter(a => a.id !== 'goals' && !hiddenModule(a.page));
+  const goals = Store.all('goals').filter(g => !g.archived && (g.status === 'Active' || checks[g.id]));
+  const rated = areas.filter(a => ratings[a.id]).length; const stats = mrStats(mk);
+  const ta = (k, label, ph, ic) => `<div class="card mr-q"><label for="mr_${k}">${icon(ic)} ${label}</label><textarea class="textarea autogrow" id="mr_${k}" rows="3" data-mr="${k}" placeholder="${esc(ph)}">${esc(r[k] || '')}</textarea></div>`;
+  return `<div class="stack-l mr">
+    <div class="mr-head"><div class="row-nw">${monthNav('mrMonth', mk)}</div>${r.doneAt ? `<span class="pill ok">${icon('check')} Reviewed ${esc(new Date(r.doneAt).toLocaleDateString())}</span>` : `<span class="small muted">About 10 minutes. Skip anything that doesn’t fit.</span>`}</div>
+    ${stats.length ? `<div><div class="eyebrow mb">Your month in numbers</div><div class="tiles">${stats.map(x => `<div class="tile"><div class="l">${esc(x.l)}</div><div class="v num">${esc(String(x.v))}</div>${x.sub ? `<div class="tiny muted">${esc(x.sub)}</div>` : ''}</div>`).join('')}</div></div>` : ''}
+    <div><div class="eyebrow mb">1 · Reflect</div><div class="mr-qs">${ta('wins', 'Wins', 'What went well — big or small?', 'star')}${ta('challenges', 'Challenges', 'What was hard, or got stuck?', 'activity')}${ta('lessons', 'Lessons', 'What would you tell yourself at the start of the month?', 'sparkle')}</div></div>
+    <div class="card stack-s"><div class="row-nw between"><div><div class="eyebrow">2 · How each area felt</div><p class="small muted">Tap a score. Add a line only if you want to.</p></div><span class="small muted num">${rated}/${areas.length}</span></div>
+      <div class="mr-areas">${areas.map(a => { const v = ratings[a.id] || 0; const pv = (prev.ratings || {})[a.id] || 0; const note = notes[a.id] != null ? notes[a.id] : (r[MR_LEGACY[a.id]] || ''); return `<div class="mr-area ${v ? 'rated' : ''}" style="--ac:var(--t-${a.id})"><div class="mr-an"><span class="mr-ic">${icon(a.icon)}</span><b>${esc(a.label)}</b></div>
+        <div class="mr-scale" role="group" aria-label="${esc(a.label)} score">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${v >= n ? 'on' : ''} ${v === n ? 'cur' : ''}" data-act="mrRate" data-area="${a.id}" data-n="${n}" aria-pressed="${v === n}" title="${MR_FACES[n]}">${n}</button>`).join('')}<span class="mr-lbl tiny ${v ? '' : 'faint'}">${v ? MR_FACES[v] : pv ? `last: ${MR_FACES[pv]}` : ''}${v && pv ? (v > pv ? ' ↑' : v < pv ? ' ↓' : ' =') : ''}</span></div>
+        <input class="input sm mr-note" data-mr-note="${a.id}" value="${esc(note)}" placeholder="A line about it (optional)" autocomplete="off"></div>`; }).join('')}</div></div>
+    <div class="card stack-s"><div class="eyebrow">3 · Goals check-in</div>${goals.length ? `<div class="mr-goals">${goals.map(g => `<div class="mr-goal"><button type="button" class="gl-title" data-act="edit" data-col="goals" data-id="${g.id}">${esc(g.title)}</button><span class="tiny muted">${esc(g.horizon || '')}</span><div class="segmented sm" role="group" aria-label="${esc(g.title)}">${[['on', 'On track'], ['tweak', 'Adjust'], ['pause', 'Pause'], ['done', 'Done']].map(([k, l]) => `<button type="button" data-act="mrGoal" data-id="${g.id}" data-v="${k}" aria-pressed="${checks[g.id] === k}">${l}</button>`).join('')}</div></div>`).join('')}</div>` : `<p class="small muted">No active goals. <button class="btn ghost sm" type="button" data-act="tab" data-scope="goals" data-tab="overview">Add one</button></p>`}</div>
+    <div class="card stack-s"><div class="eyebrow">4 · Focus for ${esc(D.monthLabel(nk))}</div><p class="small muted">Up to three. They show at the top of your Goals.</p>${[0, 1, 2].map(i => `<div class="mr-focus"><span class="num">${i + 1}</span><input class="input" data-mr-focus="${i}" data-mk="${nk}" value="${esc(next[i] || '')}" placeholder="${['e.g. Submit the methods chapter draft', 'e.g. Three photo walks', 'e.g. Sleep by 10pm on weeknights'][i]}" autocomplete="off"></div>`).join('')}</div>
+    <div class="row between"><span class="small muted">Everything saves as you type.</span><button class="btn primary" type="button" data-act="mrDone">${icon('check')} ${r.doneAt ? 'Update review' : 'Finish review'}</button></div>
+  </div>`;
+}
+function mrSave(mk, fn) { const rec = Store.get('months', mk) || { id: mk }; const review = Object.assign({}, rec.review || {}); fn(review, rec); return Store.put('months', Object.assign({}, rec, { review })); }
+Object.assign(Actions, {
+  goalQuick(d, el) { const t = el.value.trim(); if (!t) return; Store.put('goals', { title: t, horizon: d.horizon, status: 'Active', area: 'other' }); el.value = ''; toast('Goal added — tap it to add why and an area'); setTimeout(() => { const n = $('#' + CSS.escape(el.id)); if (n) n.focus(); }, 60); },
+  mrRate(d) { const mk = UI.get('mrMonth') || D.monthKey(D.today()); mrSave(mk, r => { const x = Object.assign({}, r.ratings || {}); x[d.area] = x[d.area] === Number(d.n) ? 0 : Number(d.n); r.ratings = x; }); },
+  mrGoal(d) {
+    const mk = UI.get('mrMonth') || D.monthKey(D.today()); const g = Store.get('goals', d.id); if (!g) return; let cur;
+    mrSave(mk, r => { const x = Object.assign({}, r.goalCheck || {}); cur = x[d.id] === d.v ? null : d.v; if (cur) x[d.id] = cur; else delete x[d.id]; r.goalCheck = x; });
+    if (cur === 'pause' || cur === 'done') { const prev = g.status; Store.patch('goals', d.id, { status: cur === 'pause' ? 'Paused' : 'Done' }); toast(cur === 'done' ? 'Goal marked done 🎉' : 'Goal paused', { undo: () => Store.patch('goals', d.id, { status: prev }) }); }
+    else if (g.status !== 'Active' && (cur === 'on' || cur === 'tweak')) Store.patch('goals', d.id, { status: 'Active' });
+  },
+  mrDone() { const mk = UI.get('mrMonth') || D.monthKey(D.today()); mrSave(mk, r => { r.doneAt = Date.now(); }); toast('Monthly review saved. Nice work.'); },
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.closest) return; const mk = UI.get('mrMonth') || D.monthKey(D.today());
+  const q = t.closest('[data-mr]'); if (q) { const rec = Store.get('months', mk) || { id: mk }; Store.put('months', Object.assign({}, rec, { review: Object.assign({}, rec.review || {}, { [q.dataset.mr]: q.value }) }), { silent: true }); Sync.schedule(); SaveStatus.saving(); return; }
+  const n = t.closest('[data-mr-note]'); if (n) { const rec = Store.get('months', mk) || { id: mk }; const rv = Object.assign({}, rec.review || {}); rv.areaNotes = Object.assign({}, rv.areaNotes || {}, { [n.dataset.mrNote]: n.value.trim() }); Store.put('months', Object.assign({}, rec, { review: rv }), { silent: true }); Sync.schedule(); SaveStatus.saving(); return; }
+  const f = t.closest('[data-mr-focus]'); if (f) { const k = f.dataset.mk; const rec = Store.get('months', k) || { id: k }; const focus = (rec.focus || ['', '', '']).slice(); while (focus.length < 3) focus.push(''); focus[+f.dataset.mrFocus] = f.value.trim(); Store.put('months', Object.assign({}, rec, { focus }), { silent: true }); Sync.schedule(); SaveStatus.saving(); }
+});
 registerPage({
   id: 'goals', title: 'Goals & Reviews', icon: 'target',
   render() {
-    const tab = UI.get('goals') || 'overview'; const goals = Store.all('goals').filter(g => !g.archived); const featured = goals.filter(g => g.featured && g.status === 'Active').slice(0, 3); const rest = goals.filter(g => !featured.includes(g));
-    const head = `<div class="page-head"><div><h1>Goals & reviews</h1><p>A few goals in view, a 15-minute weekly review, and a monthly look across every area.</p></div><div class="row"><button class="btn primary" type="button" data-act="tab" data-scope="goals" data-tab="weekly">${icon('refresh')} Weekly review</button><button class="btn" type="button" data-act="new" data-col="goals">${icon('plus')} Goal</button></div></div>
+    const tab = UI.get('goals') || 'overview';
+    const head = `<div class="page-head"><div><h1>Goals & reviews</h1><p>Goals by time horizon, a 15-minute weekly reset, and a monthly look back.</p></div><div class="row"><button class="btn" type="button" data-act="new" data-col="goals">${icon('plus')} Goal</button></div></div>
       ${tabsHtml('goals', [{ id: 'overview', label: 'Goals' }, { id: 'weekly', label: 'Weekly review' }, { id: 'monthly', label: 'Monthly review' }], tab)}`;
-    let body = '';
-    if (tab === 'overview') body = `<div class="stack-l">${featured.length ? `<div class="grid grid-3">${featured.map(g => { const ps = Store.all('projects').filter(p => p.goalId === g.id && !p.archived); return `<div class="card stack-s"><div class="row-nw between"><div class="eyebrow">${esc(g.horizon)}</div>${menuBtn('goals', g.id)}</div><h3 class="title" data-act="edit" data-col="goals" data-id="${g.id}">${esc(g.title)}</h3><div class="row small">${areaChip(g.area)}</div>${g.why ? `<p class="small muted">${esc(g.why)}</p>` : ''}${g.success ? `<p class="small"><span class="muted">Success:</span> ${esc(g.success)}</p>` : ''}${ps.length ? `<div class="small"><span class="muted">Projects:</span> ${ps.map(p => `<span class="title" style="font-weight:500" data-act="projectOpen" data-id="${p.id}">${esc(p.name)}</span>`).join(' · ')}</div>` : ''}</div>`; }).join('')}</div>` : `<div class="notice">Mark up to three goals as <strong>Show prominently</strong> to keep them in view here and on the home page.</div>`}
-      ${rest.length ? `<div class="card list">${rest.map(g => `<div class="item ${g.status === 'Done' ? 'done' : ''}"><div class="body"><div class="title" data-act="edit" data-col="goals" data-id="${g.id}">${esc(g.title)}</div><div class="meta">${areaChip(g.area)}<span class="pill">${esc(g.horizon)}</span><span class="pill ${g.status === 'Active' ? 'accent' : ''}">${esc(g.status)}</span></div></div><button class="btn ghost sm" type="button" data-act="goalFeature" data-id="${g.id}">${icon('star')} Feature</button>${menuBtn('goals', g.id)}</div>`).join('')}</div>` : (goals.length ? '' : emptyState('No goals yet. Write one that matters and why.', `<button class="btn primary" type="button" data-act="new" data-col="goals">Add a goal</button>`))}</div>`;
-    else if (tab === 'weekly') body = weeklyReview();
-    else body = monthlyReview();
-    return head + body;
+    return head + (tab === 'weekly' ? weeklyReview() : tab === 'monthly' ? monthlyReview() : goalsBoard());
   },
-  mount(root) { root.addEventListener('change', e => { const r = e.target.closest('[data-mreview2]'); if (r) { const mk = UI.get('mrMonth') || D.monthKey(D.today()); const rec = Store.get('months', mk) || { id: mk }; Store.put('months', Object.assign({}, rec, { review: Object.assign({}, rec.review || {}, { [r.dataset.mreview2]: r.value }) }), { silent: true }); Sync.schedule(); SaveStatus.saving(); } }); },
 });
 
 /* ---------- Settings ---------- */
@@ -6815,7 +7429,7 @@ registerPage({
   render() {
     const today = D.today();
     return `<div class="home">${homeHero(today)}
-      <div class="home-grid"><div class="home-main">${homeToday(today)}${homeSchedule(today)}</div><div class="home-side">${homeCheckin(today)}${homeHard75(today)}${homeWeek(today)}${homeCapture()}</div></div>
+      <div class="home-grid"><div class="home-main">${homeToday(today)}${homeProjects()}${homeSchedule(today)}</div><div class="home-side">${homeCheckin(today)}${homeHard75(today)}${homeWeek(today)}${homeCapture()}</div></div>
       ${homeGoals()}${homeAreas()}</div>`;
   },
 });
@@ -6853,6 +7467,7 @@ function seedData() {
 function migrate() {
   // 75 Hard routine switch: with cloud sync it waits until after the first pull, so another device's progress isn't overwritten
   try { if (typeof H75 !== 'undefined' && !(typeof Supa !== 'undefined' && Supa.signedIn())) H75.applyRoutine(); } catch (e) { console.warn(e); }
+  try { if (typeof migrateProjectDocs !== 'undefined' && !(typeof Supa !== 'undefined' && Supa.signedIn())) migrateProjectDocs(); } catch (e) { console.warn(e); }
   // Finances: "Fitness" became "Sports & fitness"
   try {
     const st = Settings.get(); const custom = Array.isArray(st.categories) ? st.categories : null;
