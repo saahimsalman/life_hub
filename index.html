@@ -1411,13 +1411,13 @@ select.select.sm,.fi-row select.select,.tx-row select.select{background-position
 .sp-lt b{font-weight:500;font-size:.9rem}
 .sp-lt small{color:var(--muted);font-size:.74rem}
 .sp-la:hover b{text-decoration:underline}
-.hp-list{display:flex;flex-direction:column}
-.hp-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
-.hp-row:last-child{border-bottom:0}
-.hp-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;text-align:left;color:inherit;font:inherit;cursor:pointer}
-.hp-t{display:flex;flex-direction:column;min-width:0}
-.hp-t small{font-size:.78rem}
-.hp-ring .ring{--ring-c:var(--pc)}
+.hpj-list{display:flex;flex-direction:column}
+.hpj-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hpj-row:last-child{border-bottom:0}
+.hpj-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.hpj-t{display:flex;flex-direction:column;min-width:0}
+.hpj-t small{font-size:.78rem}
+.hpj-ring .ring{--ring-c:var(--pc)}
 .be-static a,.be a{color:var(--accent-ink,var(--accent));text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 @media (max-width:900px){.pj-grid{grid-template-columns:1fr}.pj-side{position:static;order:-1}}
 @media (max-width:640px){.pj-name{font-size:1.55rem}.pj-chip{flex:1 1 calc(50% - 8px);min-width:0}.pj-chip .select,.pj-chip .input{max-width:none;flex:1;min-width:0}.pj-head{gap:10px}}
@@ -4793,7 +4793,7 @@ function homeProjects() {
   if (hiddenModule('projects')) return ''; const act = Projects.active(); if (!act.length) return '';
   const list = act.slice().sort((a, b) => Projects.lastTouched(a) - Projects.lastTouched(b)).slice(0, 4);
   return `<section class="card hcard"><div class="hc-head"><h2>${icon('layers')} Projects</h2><button class="btn ghost sm" type="button" data-act="nav" data-page="projects">All ${act.length > 4 ? `(${act.length})` : ''} ${icon('chevron')}</button></div>
-    <div class="hp-list">${list.map(p => { const pr = Projects.progress(p); const na = Projects.nextAction(p); const stale = pjStale(p); return `<div class="hp-row" style="--pc:${Projects.color(p)}"><button type="button" class="hp-main" data-act="projectOpen" data-id="${p.id}"><span class="pj-dot"></span><span class="hp-t"><b class="truncate">${esc(p.name)}</b><small class="truncate ${stale ? 'warn-text' : 'muted'}">${stale ? `Still here — untouched for ${pjAgo(Projects.lastTouched(p)).replace(' ago', '')}` : na ? `Next: ${esc(na.title)}` : pr.total ? 'All tasks done' : 'Add a first task'}</small></span></button>${pr.total ? `<span class="hp-ring" title="${pr.done} of ${pr.total} tasks">${Charts.ring(pr.pct / 100, { size: 30, inner: '', label: `${pr.done} of ${pr.total}` })}</span>` : ''}${na ? `<input type="checkbox" class="cb" data-act="taskToggle" data-id="${na.id}" aria-label="Complete ${esc(na.title)}" title="Tick off: ${esc(na.title)}">` : ''}</div>`; }).join('')}</div></section>`;
+    <div class="hpj-list">${list.map(p => { const pr = Projects.progress(p); const na = Projects.nextAction(p); const stale = pjStale(p); return `<div class="hpj-row" style="--pc:${Projects.color(p)}"><button type="button" class="hpj-main" data-act="projectOpen" data-id="${p.id}"><span class="pj-dot"></span><span class="hpj-t"><b class="truncate">${esc(p.name)}</b><small class="truncate ${stale ? 'warn-text' : 'muted'}">${stale ? `Still here — untouched for ${pjAgo(Projects.lastTouched(p)).replace(' ago', '')}` : na ? `Next: ${esc(na.title)}` : pr.total ? 'All tasks done' : 'Add a first task'}</small></span></button>${pr.total ? `<span class="hpj-ring" title="${pr.done} of ${pr.total} tasks">${Charts.ring(pr.pct / 100, { size: 30, inner: '', label: `${pr.done} of ${pr.total}` })}</span>` : ''}${na ? `<input type="checkbox" class="cb" data-act="taskToggle" data-id="${na.id}" aria-label="Complete ${esc(na.title)}" title="Tick off: ${esc(na.title)}">` : ''}</div>`; }).join('')}</div></section>`;
 }
 
 Object.assign(Actions, {
